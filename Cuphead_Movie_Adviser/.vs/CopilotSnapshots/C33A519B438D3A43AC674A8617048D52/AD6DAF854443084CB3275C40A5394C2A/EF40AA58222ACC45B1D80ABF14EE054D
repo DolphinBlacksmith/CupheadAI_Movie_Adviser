@@ -1,0 +1,319 @@
+﻿"""
+app.py
+FR-05, FR-07, FR-08, FR-09 & NFR-01, NFR-02, NFR-05: Streamlit Web Arayüzü ve Sunum Katmanı.
+"""
+
+import os
+import sys
+import time
+from typing import List, Dict, Any
+import psutil
+import streamlit as st
+from data_loader import load_cached_resources, fetch_movie_poster
+from recommender import recommend_by_reference_movie, recommend_by_nlp_query
+
+st.set_page_config(
+    page_title="AI Film Öneri Sistemi",
+    page_icon="🎬",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# NFR-02: Hem Light hem Dark mod ile tam uyumlu modern kart ve rozet CSS'leri
+st.markdown(
+    """
+    <style>
+    .movie-card {
+        border: 1px solid rgba(128, 128, 128, 0.25);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 16px;
+        background-color: rgba(128, 128, 128, 0.05);
+        transition: transform 0.2s ease;
+    }
+    .badge-sim {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background-color: rgba(16, 185, 129, 0.18);
+        color: #10b981;
+        font-weight: 600;
+        font-size: 0.8rem;
+        margin-right: 6px;
+        margin-bottom: 6px;
+    }
+    .badge-xai {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background-color: rgba(59, 130, 246, 0.15);
+        color: #3b82f6;
+        font-size: 0.78rem;
+        margin-right: 5px;
+        margin-bottom: 5px;
+    }
+    .badge-genre {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        font-size: 0.72rem;
+        margin-right: 4px;
+        margin-bottom: 4px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+def init_session_state() -> None:
+    """FR-07 & FR-09: Session state değişkenlerini başlatır."""
+    if "watchlist" not in st.session_state:
+        st.session_state.watchlist = {}  # {movie_id: movie_dict}
+    if "triggered" not in st.session_state:
+        st.session_state.triggered = False
+    if "last_ref_source" not in st.session_state:
+        st.session_state.last_ref_source = ""
+
+
+def truncate_sentences(text: str, max_sentences: int = 3) -> str:
+    """FR-05: Konu özetini 2-3 cümle ile sınırlandırır."""
+    if not text:
+        return "Bu film için özet bilgisi bulunmamaktadır."
+    sentences = text.split(". ")
+    snippet = ". ".join(sentences[:max_sentences])
+    if not snippet.endswith("."):
+        snippet += "."
+    return snippet
+
+
+def render_movie_grid(movies: List[Dict[str, Any]], top_n: int, api_key: str) -> None:
+    """
+    FR-05 & FR-08: Seçilen öneri sayısına göre dinamik kolonlar oluşturur ve zengin film kartlarını basar.
+    """
+    cols_per_row = min(top_n, 5)
+    for row_start in range(0, len(movies), cols_per_row):
+        row_movies = movies[row_start : row_start + cols_per_row]
+        cols = st.columns(cols_per_row)
+        for col, movie in zip(cols, row_movies):
+            with col:
+                poster_url = fetch_movie_poster(movie["movie_id"], movie["title"], api_key)
+                st.image(poster_url, use_container_width=True)
+
+                st.markdown(f"**{movie['title']}** ({movie['release_year']})")
+                st.caption(f"⭐ TMDB Oy Puanı: **{movie['vote_average']:.1f}/10**")
+
+                # FR-06: XAI Neden Önerildi Rozetleri ve Yüzde Benzerlik Skoru
+                badges_html = f"<span class='badge-sim'>%{movie['similarity_pct']} Eşleşme</span>"
+                for b in movie["xai_badges"]:
+                    badges_html += f"<span class='badge-xai'>{b}</span>"
+                st.markdown(badges_html, unsafe_allow_html=True)
+
+                # Tür rozetleri
+                if movie["genres_list"]:
+                    genres_html = "".join(
+                        [f"<span class='badge-genre'>{g}</span>" for g in movie["genres_list"][:3]]
+                    )
+                    st.markdown(genres_html, unsafe_allow_html=True)
+
+                # FR-05: 2-3 cümlelik konu özeti
+                with st.expander("Konu Özeti"):
+                    st.write(truncate_sentences(movie["overview"], max_sentences=3))
+
+                # FR-07: + İzleme Listeme Ekle butonu
+                m_id = movie["movie_id"]
+                in_list = m_id in st.session_state.watchlist
+                btn_label = "✅ Listede" if in_list else "➕ İzleme Listeme Ekle"
+                if st.button(btn_label, key=f"add_{m_id}", disabled=in_list, use_container_width=True):
+                    st.session_state.watchlist[m_id] = movie
+                    st.rerun()
+
+
+def main() -> None:
+    init_session_state()
+    df, similarity_matrix, nlp_vectorizer, nlp_tfidf_matrix = load_cached_resources()
+
+    # Tüm benzersiz türleri ve yıl aralığını çıkar
+    all_genres = sorted({g for sublist in df["genres_list"] for g in sublist if g})
+    valid_years = df[df["release_year"] > 1900]["release_year"]
+    min_year = int(valid_years.min()) if not valid_years.empty else 1950
+    max_year = int(valid_years.max()) if not valid_years.empty else 2024
+
+    # ---------------- YAN MENÜ (SIDEBAR) - FR-03 & FR-08 ----------------
+    with st.sidebar:
+        st.header("⚙️ Filtreler ve Ayarlar")
+
+        selected_genres = st.multiselect(
+            "🎭 Film Türü (VEYA Mantığı)",
+            options=all_genres,
+            default=[],
+            help="Birden fazla tür seçildiğinde VEYA (OR) mantığı ile en az birini içeren filmler filtrelenir.",
+        )
+
+        min_rating = st.slider(
+            "⭐ Minimum TMDB Oy Puanı",
+            min_value=0.0,
+            max_value=9.5,
+            value=6.0,
+            step=0.5,
+        )
+
+        year_range = st.slider(
+            "📅 Yayın Yılı Aralığı",
+            min_value=min_year,
+            max_value=max_year,
+            value=(1990, max_year),
+        )
+
+        # FR-08: Dinamik Öneri Sayısı Ayarı (3 ile 10 arası, varsayılan 5)
+        top_n = st.slider(
+            "🔢 Öneri Sayısı (Top-N)",
+            min_value=3,
+            max_value=10,
+            value=5,
+        )
+
+        st.divider()
+        api_key_input = st.text_input(
+            "🔑 TMDB API Anahtarı (İsteğe Bağlı)",
+            type="password",
+            help="Girilmezse yerel yer tutucu afişler gösterilir (NFR-04).",
+        )
+
+        # NFR-05: Bellek (RAM) Kullanımı Gösterimi (psutil)
+        process = psutil.Process(os.getpid())
+        ram_mb = process.memory_info().rss / (1024 * 1024)
+        st.caption(f"🧠 Anlık RAM Kullanımı: **{ram_mb:.1f} MB** / 1024 MB Limit")
+
+    # ---------------- ANA EKRAN VE SEKMELER ----------------
+    st.title("🎬 Yapay Zeka Destekli Film Öneri Sistemi")
+    st.caption("İçerik Tabanlı Filtreleme, Doğal Dil İşleme (NLP) ve Açıklanabilir Yapay Zeka (XAI) Karar Destek Sistemi")
+
+    tab_rec, tab_watch = st.tabs(
+        [
+            "🔍 Film Öneri & Tematik Arama",
+            f"📌 İzleme Listem ({len(st.session_state.watchlist)})",
+        ]
+    )
+
+    with tab_rec:
+        search_mode = st.radio(
+            "Arama Yöntemi Seçin:",
+            options=[
+                "🎬 Referans Film Seçerek Öneri Al (FR-02)",
+                "💬 Doğal Dil ile Tematik Arama - NLP (FR-04)",
+            ],
+            horizontal=True,
+        )
+
+        if search_mode.startswith("🎬"):
+            movie_titles = df["title"].tolist()
+            selected_input = st.selectbox(
+                "Beğendiğiniz bir referans film seçin:",
+                options=movie_titles,
+                index=0,
+            )
+            current_source_key = f"REF::{selected_input}"
+        else:
+            selected_input = st.text_input(
+                "İzlemek istediğiniz konsepti İngilizce serbest metin olarak yazın:",
+                placeholder="Örn: rainy night detective murder veya space travel psychological thriller",
+            )
+            current_source_key = f"NLP::{selected_input}"
+
+        # FR-09: Hibrit Öneri Tetikleme Mantığı
+        if current_source_key != st.session_state.last_ref_source:
+            st.session_state.triggered = False
+
+        if st.button("🚀 Öneri Getir", type="primary"):
+            st.session_state.triggered = True
+            st.session_state.last_ref_source = current_source_key
+
+        if st.session_state.triggered:
+            if search_mode.startswith("💬") and not selected_input.strip():
+                st.warning("Lütfen arama yapmak için bir konsept veya anahtar kelime girin.")
+            else:
+                with st.spinner("Filmler analiz ediliyor..."):
+                    t_start = time.perf_counter()
+                    if search_mode.startswith("🎬"):
+                        recommendations = recommend_by_reference_movie(
+                            df=df,
+                            similarity_matrix=similarity_matrix,
+                            reference_title=selected_input,
+                            selected_genres=selected_genres,
+                            min_rating=min_rating,
+                            year_range=year_range,
+                            top_n=top_n,
+                        )
+                    else:
+                        recommendations = recommend_by_nlp_query(
+                            df=df,
+                            nlp_vectorizer=nlp_vectorizer,
+                            nlp_tfidf_matrix=nlp_tfidf_matrix,
+                            query_text=selected_input,
+                            selected_genres=selected_genres,
+                            min_rating=min_rating,
+                            year_range=year_range,
+                            top_n=top_n,
+                        )
+                    elapsed_ms = (time.perf_counter() - t_start) * 1000
+
+                if not recommendations:
+                    st.warning(
+                        "⚠️ Seçtiğiniz filtre kriterlerine (Tür, Minimum Puan veya Yıl Aralığı) uygun film bulunamadı. "
+                        "Lütfen yan menüden filtreleri esneterek tekrar deneyin."
+                    )
+                else:
+                    st.success(
+                        f"✅ Toplam **{len(recommendations)}** film önerisi **{elapsed_ms:.2f} ms** "
+                        f"({elapsed_ms/1000:.4f} sn < 1.5 sn hedefi) içinde hesaplandı."
+                    )
+                    render_movie_grid(recommendations, top_n=top_n, api_key=api_key_input)
+
+    # ---------------- İZLEME LİSTEM SEKMESİ - FR-07 ----------------
+    with tab_watch:
+        st.subheader("📌 Oturum İçi İzleme Listem ve Favoriler")
+        watchlist_items = list(st.session_state.watchlist.values())
+
+        if not watchlist_items:
+            st.info("İzleme listeniz şu an boş. Önerilen filmlerin altındaki '➕ İzleme Listeme Ekle' butonunu kullanabilirsiniz.")
+        else:
+            col_info, col_clear = st.columns([4, 1])
+            with col_info:
+                st.write(f"Listenizde toplam **{len(watchlist_items)}** film bulunuyor.")
+            with col_clear:
+                if st.button("🗑️ Tümünü Temizle", type="secondary", use_container_width=True):
+                    st.session_state.watchlist.clear()
+                    st.rerun()
+
+            st.divider()
+            for item in watchlist_items:
+                c1, c2, c3 = st.columns([1, 5, 1])
+                with c1:
+                    poster = fetch_movie_poster(item["movie_id"], item["title"], api_key_input)
+                    st.image(poster, width=90)
+                with c2:
+                    st.markdown(f"### {item['title']} ({item['release_year']})")
+                    st.caption(
+                        f"⭐ TMDB: {item['vote_average']:.1f} | 🎭 Türler: {', '.join(item['genres_list'])}"
+                    )
+                    st.write(truncate_sentences(item["overview"], max_sentences=2))
+                with c3:
+                    if st.button("❌ Çıkar", key=f"rem_{item['movie_id']}", use_container_width=True):
+                        del st.session_state.watchlist[item["movie_id"]]
+                        st.rerun()
+                st.divider()
+
+
+if __name__ == "__main__":
+    from streamlit.web import cli as stcli
+    from streamlit import runtime
+
+    # Eğer zaten 'streamlit run' ile çalıştırıldıysa doğrudan main() çalıştır
+    if runtime.exists():
+        main()
+    else:
+        # Visual Studio'dan direkt Run (F5) tuşuna basıldıysa otomatik olarak Streamlit sunucusunu başlat
+        sys.argv = ["streamlit", "run", os.path.abspath(__file__)]
+        sys.exit(stcli.main())
