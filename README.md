@@ -48,5 +48,17 @@ Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları t
 
    streamlit run Cuphead_Movie_Adviser.py
 
+⚙️ Gereksinimler ve Teknoloji Yığını
+Dil: Python 3.10+
+
+Arayüz: Streamlit Web Framework
+
+Veri Bilimi & NLP: Scikit-Learn, Pandas, NumPy
+
+Veritabanı: SQLite3
+
+Performans & İzleme: Psutil (Anlık RAM Takibi), Time Perf Counter
+
+Görsel Tasarım: Özel CSS (Archivo Black & Special Elite fontları)
 
    
