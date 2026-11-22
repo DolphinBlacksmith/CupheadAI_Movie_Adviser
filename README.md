@@ -39,26 +39,36 @@ Proje, PEP-8 standartlarına tam uyumlu ve temiz bir 5'li modül yapısıyla tas
 
 Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
 
-1. **Repoyu Klonlayın:**
+1. **Repoyu Klonlayın ve Dizinine Geçin:**
    ```bash
-   git clone [https://github.com/KULLANICI_ADINIZ/Cuphead-Movie-Adviser.git](https://github.com/KULLANICI_ADINIZ/Cuphead-Movie-Adviser.git)
-   cd Cuphead_Movie_Adviser
+   git clone https://github.com/DolphinBlacksmith/cupheadAI_Movie_Adviser.git
+   cd cupheadAI_Movie_Adviser
+   ```
 
+2. **Sanal Ortamı Kurun ve Etkinleştirin (Önerilen):**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Gerekli Paketleri Yükleyin:**
+   ```bash
    pip install -r requirements.txt
+   ```
 
+4. **Uygulamayı Başlatın:**
+   ```bash
    streamlit run Cuphead_Movie_Adviser.py
+   ```
 
-⚙️ Gereksinimler ve Teknoloji Yığını
-Dil: Python 3.10+
+---
 
-Arayüz: Streamlit Web Framework
+## ⚙️ Gereksinimler ve Teknoloji Yığını
 
-Veri Bilimi & NLP: Scikit-Learn, Pandas, NumPy
+- **Dil:** Python 3.10+
+- **Arayüz:** Streamlit Web Framework
+- **Veri Bilimi & NLP:** Scikit-Learn, Pandas, NumPy
+- **Veritabanı:** SQLite3
+- **Performans & İzleme:** Psutil (Anlık RAM Takibi), Time Perf Counter
+- **Görsel Tasarım:** Özel CSS (Archivo Black & Special Elite fontları)
 
-Veritabanı: SQLite3
-
-Performans & İzleme: Psutil (Anlık RAM Takibi), Time Perf Counter
-
-Görsel Tasarım: Özel CSS (Archivo Black & Special Elite fontları)
-
-   
