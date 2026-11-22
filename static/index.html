@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 CUPHEAD MOVIE ADVISER — 1930s Vintage AI Cinema</title>
+  
+  <!-- Google Fonts: Archivo Black & Special Elite -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Retro CRT Scanlines & Grain Overlay (Açılıp Kapatılabilir) -->
+  <div id="crt-overlay" class="crt-overlay"></div>
+  <div id="film-grain" class="film-grain"></div>
+
+  <!-- Sayfa Çerçevesi (1930s Rubber Hose Frame) -->
+  <div class="vintage-screen-frame">
+
+    <!-- Üst Başlık ve Marquee Işıkları -->
+    <header class="marquee-header">
+      <div class="lightbulb-row">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="header-content">
+        <!-- Cuphead Maskot Logosu -->
+        <div class="cuphead-mascot-container">
+          <svg class="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
+            <!-- Pipet -->
+            <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+            <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+            <!-- Kupa Gövdesi (Kafa) -->
+            <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+            <!-- Kupa Kulpu -->
+            <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+            <!-- Gözler (Pie Eyes) -->
+            <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+            <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+            <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+            <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+            <!-- Kırmızı Burun -->
+            <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+            <!-- Geniş Gülümseme -->
+            <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+            <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+            <!-- Yanak Gamzeleri -->
+            <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+            <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+          </svg>
+          <div class="cuphead-speech">"A swell flick for ya!"</div>
+        </div>
+
+        <div class="title-block">
+          <h1 class="main-title">CUPHEAD MOVIE ADVISER</h1>
+          <p class="sub-title">✦ 1930s FLEISCHER & RUBBER-HOSE AI CINEMA LABORATORY ✦</p>
+        </div>
+
+        <!-- Üst Sağ Hızlı Butonlar -->
+        <div class="header-actions">
+          <button id="btn-open-watchlist" class="retro-btn btn-ticket">
+            <span class="ticket-icon">🎟️</span> BİLETLERİM (<span id="watchlist-count">0</span>)
+          </button>
+          <button id="btn-open-benchmark" class="retro-btn btn-report">
+            <span class="report-icon">📊</span> 100 TEST RAPORU
+          </button>
+          <button id="btn-toggle-crt" class="retro-btn btn-crt active" title="CRT Efektini Aç/Kapat">
+            📺 CRT: AÇIK
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Konteyneri -->
+    <main class="main-container">
+      
+      <!-- Sekme Seçimi (Tabs) -->
+      <div class="tabs-nav">
+        <button id="tab-prompt-btn" class="tab-btn active">
+          💡 DOĞAL DİL İLE AKILLI PROMPT ARAMASI
+        </button>
+        <button id="tab-reference-btn" class="tab-btn">
+          🎬 REFERANS FİLM İLE BENZERLİK ARAMASI
+        </button>
+      </div>
+
+      <!-- Arama ve Filtreler Bölümü -->
+      <section class="search-panel">
+        
+        <!-- Tab 1: Prompt Arama -->
+        <div id="tab-prompt-content" class="tab-content active">
+          <div class="prompt-input-wrapper">
+            <label for="prompt-input" class="vintage-label">
+              🎭 İZLEMEK İSTEDİĞİN FİLMİN ATMOSFERİNİ, TEMASINI VEYA SENARYOSUNU YAZ:
+            </label>
+            <div class="input-with-button">
+              <textarea id="prompt-input" rows="3" placeholder="Örnek: ortaçağda geçen büyücü filmi izlemek istiyorum ya da yağmurlu gecede geçen dedektif neo-noir..."></textarea>
+              <button id="btn-search-prompt" class="retro-btn btn-big-search">
+                <span class="search-hand">👉</span> TAVSİYE BUL!
+              </button>
+            </div>
+            
+            <!-- Hızlı İlham Veren Hazır Çipler (Chips) -->
+            <div class="prompt-chips">
+              <span class="chip-label">Örnek Fikirler:</span>
+              <button class="chip" data-prompt="ortaçağda geçen büyücü filmi izlemek istiyorum">🧙‍♂️ Ortaçağ Büyücü Filmi</button>
+              <button class="chip" data-prompt="yapay zekaya aşık olan yalnız bir adam">🤖 Yapay Zekaya Aşık Yalnız Adam</button>
+              <button class="chip" data-prompt="yağmurlu gece dedektif cinayet gizemi neo-noir">🌧️ Yağmurlu Gece Neo-Noir</button>
+              <button class="chip" data-prompt="uzayda tek başına mahsur kalan astronot hayatta kalma">🚀 Uzayda Mahsur Astronot</button>
+              <button class="chip" data-prompt="rüya içinde rüya ve gerçekliğin sorgulandığı psikolojik gerilim">🌀 Rüya İçinde Rüya / Zihin</button>
+              <button class="chip" data-prompt="ters köşe sonlu cinayet soruşturması ve şok edici gerçek">⚡ Ters Köşe Cinayet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Referans Film Arama -->
+        <div id="tab-reference-content" class="tab-content">
+          <div class="reference-input-wrapper">
+            <label for="movie-select" class="vintage-label">
+              🎞️ SEVDİĞİN BİR REFERANS FİLMİ SEÇ (4,803 FİLM ARASINDAN):
+            </label>
+            <div class="input-with-button">
+              <input type="text" id="movie-search-box" list="movie-datalist" placeholder="Film adı yazarak arayın (Örn: Inception, The Dark Knight, Avatar, Toy Story)...">
+              <datalist id="movie-datalist"></datalist>
+              <button id="btn-search-movie" class="retro-btn btn-big-search">
+                <span class="search-hand">👉</span> BENZERLERİNİ BUL!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Çok Kriterli Filtre Çubuğu (Akordiyon) -->
+        <details class="filters-accordion">
+          <summary class="filters-summary">
+            ⚙️ GELİŞMİŞ SİNEMA FİLTRELERİ (TÜR, PUAN, YIL) ▾
+          </summary>
+          <div class="filters-body">
+            <div class="filter-group">
+              <label class="filter-title">Film Türleri (Çoklu Seçim):</label>
+              <div id="genre-checkboxes" class="genres-grid">
+                <!-- JS ile dinamik dolacak -->
+              </div>
+            </div>
+
+            <div class="filter-group-row">
+              <div class="filter-subgroup">
+                <label for="min-rating-range" class="filter-title">Minimum TMDB Puanı: <span id="rating-val" class="highlight-val">0.0</span>+</label>
+                <input type="range" id="min-rating-range" min="0" max="9" step="0.5" value="0">
+              </div>
+
+              <div class="filter-subgroup">
+                <label class="filter-title">Yayın Yılı Aralığı:</label>
+                <div class="year-inputs">
+                  <input type="number" id="min-year-input" min="1920" max="2025" placeholder="1920">
+                  <span>-</span>
+                  <input type="number" id="max-year-input" min="1920" max="2025" placeholder="2025">
+                </div>
+              </div>
+
+              <div class="filter-subgroup">
+                <label for="top-n-select" class="filter-title">Öneri Sayısı:</label>
+                <select id="top-n-select" class="retro-select">
+                  <option value="6">6 Film</option>
+                  <option value="9" selected>9 Film</option>
+                  <option value="12">12 Film</option>
+                  <option value="18">18 Film</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </section>
+
+      <!-- Yükleniyor Göstergesi -->
+      <div id="loading-spinner" class="loading-container hidden">
+        <div class="vintage-reel-spinner"></div>
+        <div class="loading-text">✦ CUPHEAD FİLM ARŞİVİNİ TARIYOR... ✦</div>
+      </div>
+
+      <!-- Sonuçlar Bölümü -->
+      <section class="results-section">
+        <div class="results-header">
+          <h2 id="results-title" class="results-heading">✦ SİZE ÖZEL FİLM TAVSİYELERİ ✦</h2>
+          <span id="results-count" class="results-badge"></span>
+        </div>
+
+        <div id="movies-grid" class="movies-grid">
+          <!-- Film Kartları JS ile buraya eklenecek -->
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-cuphead-icon">🎬</div>
+          <p class="empty-msg">Yukarıdaki kutuya dilediğin gibi bir film atmosferi yaz veya hazır öneri butonlarına tıkla!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="vintage-footer">
+      <div class="footer-decor">✦ ✦ ✦</div>
+      <p><strong>Beykoz Üniversitesi Mühendislik ve Mimarlık Fakültesi</strong> — Yapay Zeka Teknolojileri Dönem Projesi</p>
+      <p class="credits">Geliştiriciler: <strong>Yunus Emre Demirci & Hasan Bilal Gedikli</strong> | Model: <em>paraphrase-multilingual-MiniLM-L12-v2 + Hybrid TF-IDF</em></p>
+    </footer>
+
+  </div>
+
+  <!-- İzleme Listesi Çekmecesi (Watchlist Modal / Ticket Drawer) -->
+  <div id="watchlist-modal" class="modal-backdrop hidden">
+    <div class="modal-card ticket-drawer">
+      <div class="modal-header">
+        <h3 class="modal-title">🎟️ SİNEMA BİLETLERİNİZ (İZLEME LİSTESİ)</h3>
+        <button id="btn-close-watchlist" class="btn-close-modal">✖</button>
+      </div>
+      <div id="watchlist-items" class="ticket-list">
+        <!-- Biletler buraya gelecek -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 100 Senaryolu Benchmark Raporu Modalı -->
+  <div id="benchmark-modal" class="modal-backdrop hidden">
+    <div class="modal-card report-drawer">
+      <div class="modal-header">
+        <h3 class="modal-title">📊 100 SENARYOLU SİSTEM DOĞRULAMA VE BENCHMARK RAPORU</h3>
+        <button id="btn-close-benchmark" class="btn-close-modal">✖</button>
+      </div>
+      <div class="benchmark-summary-cards">
+        <div class="stat-card">
+          <span class="stat-num">%100.0</span>
+          <span class="stat-desc">Hit Rate @ 5</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">%100.0</span>
+          <span class="stat-desc">Hit Rate @ 10</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">0.963</span>
+          <span class="stat-desc">MRR (Doğruluk Skoru)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">117.6 ms</span>
+          <span class="stat-desc">Ort. Yanıt Hızı</span>
+        </div>
+      </div>
+      <div class="report-content-scroll">
+        <div id="benchmark-markdown-body" class="markdown-body">
+          <!-- Rapor metni buraya yüklenecek -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
