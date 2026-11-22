@@ -1,11 +1,12 @@
 """
 semantic_recommender.py
 Gelişmiş Çok Dilli (TR/EN) Semantik ve Hibrit Film Öneri Motoru.
-Dense Vector Search (MiniLM-L12-v2) + Sparse TF-IDF + XAI Açıklanabilirlik Rozetleri.
+Dense Vector Search (MiniLM-L12-v2) + Sparse TF-IDF + Türkçe Film Adı Eşleme + XAI Rozetleri.
 """
 
 import os
 import re
+import difflib
 import pickle
 import logging
 from typing import List, Dict, Any, Optional, Tuple
@@ -19,6 +20,78 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ARTIFACTS_DIR = os.path.join(BASE_DIR, "artifacts")
 MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
+
+# Popüler Türkçe Film Adları / Takma Adlar Sözlüğü
+TR_MOVIE_ALIASES: Dict[str, str] = {
+    "örümcek adam": "Spider-Man",
+    "orumcek adam": "Spider-Man",
+    "örümcek adam 2": "Spider-Man 2",
+    "örümcek adam 3": "Spider-Man 3",
+    "inanılmaz örümcek adam": "The Amazing Spider-Man",
+    "matrix": "The Matrix",
+    "matriks": "The Matrix",
+    "matrix reloaded": "The Matrix Reloaded",
+    "matrix revolutions": "The Matrix Revolutions",
+    "yüzüklerin efendisi": "The Lord of the Rings: The Fellowship of the Ring",
+    "yuzuklerin efendisi": "The Lord of the Rings: The Fellowship of the Ring",
+    "yıldız savaşları": "Star Wars",
+    "yildiz savaslari": "Star Wars",
+    "kara şövalye": "The Dark Knight",
+    "kara sovalye": "The Dark Knight",
+    "kara şövalye yükseliyor": "The Dark Knight Rises",
+    "batman": "Batman Begins",
+    "karayip korsanları": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "karayip korsanlari": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "hızlı ve öfkeli": "The Fast and the Furious",
+    "hizli ve ofkeli": "The Fast and the Furious",
+    "başlangıç": "Inception",
+    "baslangic": "Inception",
+    "yıldızlararası": "Interstellar",
+    "yildizlararasi": "Interstellar",
+    "esaretin bedeli": "The Shawshank Redemption",
+    "baba": "The Godfather",
+    "dövüş kulübü": "Fight Club",
+    "dovus kulubu": "Fight Club",
+    "geleceğe dönüş": "Back to the Future",
+    "gelecege donus": "Back to the Future",
+    "oyuncak hikayesi": "Toy Story",
+    "aslan kral": "The Lion King",
+    "kuzuların sessizliği": "The Silence of the Lambs",
+    "kuzularin sessizligi": "The Silence of the Lambs",
+    "yeşil yol": "The Green Mile",
+    "yesil yol": "The Green Mile",
+    "titanik": "Titanic",
+    "piyanist": "The Pianist",
+    "gladyatör": "Gladiator",
+    "gladyator": "Gladiator",
+    "avengers": "The Avengers",
+    "yenilmezler": "The Avengers",
+    "demir adam": "Iron Man",
+    "kaptan amerika": "Captain America: The First Avenger",
+    "galaksinin koruyucuları": "Guardians of the Galaxy",
+    "galaksinin koruyuculari": "Guardians of the Galaxy",
+    "terminatör": "The Terminator",
+    "terminator": "The Terminator",
+    "ölümcül deney": "Resident Evil",
+    "olumcul deney": "Resident Evil",
+    "alacakaranlık": "Twilight",
+    "alacakaranlik": "Twilight",
+    "jura parkı": "Jurassic Park",
+    "jura parki": "Jurassic Park",
+    "can dostum": "Good Will Hunting",
+    "akıl oyunları": "A Beautiful Mind",
+    "akil oyunlari": "A Beautiful Mind",
+    "prestij": "The Prestige",
+    "köstebek": "The Departed",
+    "kostebek": "The Departed",
+    "olağan şüpheliler": "The Usual Suspects",
+    "olagan supheliler": "The Usual Suspects",
+    "kurtlar vadisi": "The Godfather",
+    "şrek": "Shrek",
+    "srek": "Shrek",
+    "sevginin gücü": "Leon: The Professional",
+    "leon": "Leon: The Professional"
+}
 
 # Genişletilmiş Türkçe/İngilizce Sinema Kavram Sözlüğü ve Kök Haritası
 EXTENDED_CINEMA_LEXICON: Dict[str, str] = {
@@ -117,6 +190,7 @@ class SemanticMovieRecommender:
         self.tfidf_matrix = None
         self.reference_similarity_matrix: np.ndarray = None
         self.encoder: SentenceTransformer = None
+        self._all_titles: List[str] = []
         self._load_all_resources()
 
     @classmethod
@@ -138,6 +212,7 @@ class SemanticMovieRecommender:
 
         self.movies_df = pd.read_pickle(df_path)
         self.semantic_embeddings = np.load(emb_path)
+        self._all_titles = self.movies_df["title"].dropna().tolist()
 
         if os.path.exists(sim_path):
             self.reference_similarity_matrix = np.load(sim_path)
@@ -152,19 +227,104 @@ class SemanticMovieRecommender:
         self.encoder = SentenceTransformer(MODEL_NAME)
         logging.info("Semantik Öneri Motoru hazır! (%d film indekslendi)", len(self.movies_df))
 
+    def resolve_movie_title(self, query: str) -> Optional[str]:
+        """
+        Kullanıcının girdiği film adını akıllıca çözer:
+        1. Türkçe takma ad / çeviri kontrolü ('örümcek adam' -> 'Spider-Man')
+        2. Birebir eşleşme (büyük/küçük harf duyarsız)
+        3. 'The ' ön eki toleransı ('matrix' -> 'The Matrix')
+        4. Alt metin (substring) eşleşmesi ('dark knight' -> 'The Dark Knight')
+        5. Fuzzy (yaklaşık) karakter benzerliği
+        """
+        if not query or not query.strip():
+            return None
+
+        q = query.strip().lower()
+
+        # 1. Türkçe Alias Eşleşmesi
+        if q in TR_MOVIE_ALIASES:
+            return TR_MOVIE_ALIASES[q]
+
+        for alias, target in TR_MOVIE_ALIASES.items():
+            if alias in q:
+                return target
+
+        # 2. Birebir Case-Insensitive Eşleşme
+        for t in self._all_titles:
+            if t.lower() == q:
+                return t
+
+        # 3. 'The ' öneki toleransı
+        for t in self._all_titles:
+            t_clean = t.lower()
+            if t_clean.startswith("the "):
+                t_clean = t_clean[4:]
+            if t_clean == q:
+                return t
+
+        # 4. Alt metin (Substring) eşleşmesi
+        matches = [t for t in self._all_titles if q in t.lower()]
+        if matches:
+            # En kısa olanı (en doğrudan başlığı) tercih et
+            matches.sort(key=len)
+            return matches[0]
+
+        # 5. Fuzzy Matching (difflib)
+        close_matches = difflib.get_close_matches(q, self._all_titles, n=1, cutoff=0.55)
+        if close_matches:
+            return close_matches[0]
+
+        return None
+
+    def search_movie_suggestions(self, query: str, limit: int = 15) -> List[Dict[str, Any]]:
+        """Arama çubuğu için canlı anlık tamamlama ve arama önerileri döner."""
+        if not query or len(query.strip()) < 2:
+            return []
+
+        q = query.strip().lower()
+        results = []
+
+        # Türkçe alias kontrolü
+        alias_target = None
+        for alias, target in TR_MOVIE_ALIASES.items():
+            if q in alias:
+                alias_target = target
+                break
+
+        if alias_target:
+            matches_df = self.movies_df[self.movies_df["title"] == alias_target]
+            for _, r in matches_df.iterrows():
+                results.append({
+                    "movie_id": int(r["movie_id"]),
+                    "title": r["title"],
+                    "year": int(r.get("release_year", 0)),
+                    "matched_alias": f"Türkçe: {alias_target}"
+                })
+
+        # İngilizce başlık araması
+        sub_matches = self.movies_df[self.movies_df["title"].str.lower().str.contains(q, na=False)]
+        for _, r in sub_matches.head(limit).iterrows():
+            if not any(res["movie_id"] == int(r["movie_id"]) for res in results):
+                results.append({
+                    "movie_id": int(r["movie_id"]),
+                    "title": r["title"],
+                    "year": int(r.get("release_year", 0)),
+                    "matched_alias": None
+                })
+
+        return results[:limit]
+
     def _expand_query_intent(self, query: str) -> Tuple[str, List[str]]:
         """Sorgudaki sinematik kavramları ve kökleri bulur, İngilizce anahtar kavramlarla zenginleştirir."""
         clean = query.lower().strip()
         matched_concepts = []
         expanded_keywords = []
 
-        # 1. Çok kelimeli ifadeleri tara
         for phrase, expansion in EXTENDED_CINEMA_LEXICON.items():
             if " " in phrase and phrase in clean:
                 matched_concepts.append(phrase)
                 expanded_keywords.append(expansion)
 
-        # 2. Tekil kelimeleri tara (regex ile kelime sınırları)
         words = re.findall(r"\w+", clean)
         for w in words:
             if w in EXTENDED_CINEMA_LEXICON and w not in matched_concepts:
@@ -182,31 +342,24 @@ class SemanticMovieRecommender:
         min_rating: float = 0.0,
         year_range: Optional[Tuple[int, int]] = None
     ) -> List[Dict[str, Any]]:
-        """
-        Gelişmiş Doğal Dil / Prompt Tabanlı Hibrit Öneri.
-        Dense Embedding (%60) + Sparse TF-IDF (%40) + XAI rozetleri.
-        """
+        """Gelişmiş Doğal Dil / Prompt Tabanlı Hibrit Öneri."""
         if not prompt or not prompt.strip():
             return []
 
         clean_prompt = prompt.strip()
-        # 1. Dense Semantic Vektör (MiniLM)
         q_emb = self.encoder.encode([clean_prompt], normalize_embeddings=True)[0]
         dense_sim = np.dot(self.semantic_embeddings, q_emb)
 
-        # 2. Sparse TF-IDF / Kavram Zenginleştirme
         expanded_keywords, matched_concepts = self._expand_query_intent(clean_prompt)
         combined_text = (clean_prompt + " " + expanded_keywords).strip()
 
         if self.tfidf_vectorizer and self.tfidf_matrix is not None:
             sparse_vec = self.tfidf_vectorizer.transform([combined_text])
             sparse_sim = cosine_similarity(sparse_vec, self.tfidf_matrix).flatten()
-            # Hibrit Skor (Dense + Sparse)
             combined_scores = 0.58 * dense_sim + 0.42 * sparse_sim
         else:
             combined_scores = dense_sim
 
-        # 3. Filtreleme Uygula
         mask = np.ones(len(self.movies_df), dtype=bool)
 
         if min_rating > 0.0:
@@ -223,7 +376,6 @@ class SemanticMovieRecommender:
             )
             mask &= genre_mask.values
 
-        # Maskelenmiş indeksleri sırala
         valid_indices = np.where(mask)[0]
         if len(valid_indices) == 0:
             return []
@@ -236,7 +388,6 @@ class SemanticMovieRecommender:
         for rank, idx in enumerate(best_indices, 1):
             row = self.movies_df.iloc[idx]
             raw_score = float(combined_scores[idx])
-            # Yüzdelik gösterim (0.25 - 0.70 arası normalize edilir)
             pct = int(min(99, max(45, (raw_score - 0.15) / 0.45 * 100)))
 
             reasons = self._generate_xai_reasons(row, matched_concepts, clean_prompt)
@@ -267,10 +418,12 @@ class SemanticMovieRecommender:
         min_rating: float = 0.0,
         year_range: Optional[Tuple[int, int]] = None
     ) -> List[Dict[str, Any]]:
-        """
-        Referans filme göre kosinüs benzerliği önerisi (İçerik Tabanlı Filtreleme).
-        """
-        matches = self.movies_df[self.movies_df["title"].str.lower() == movie_title.lower()]
+        """Referans filme göre benzerlik önerisi (Akıllı Türkçe ve fuzzy isim çözümlemeli)."""
+        resolved_title = self.resolve_movie_title(movie_title)
+        if not resolved_title:
+            return []
+
+        matches = self.movies_df[self.movies_df["title"].str.lower() == resolved_title.lower()]
         if matches.empty:
             return []
 
@@ -316,7 +469,6 @@ class SemanticMovieRecommender:
             raw_score = float(sim_scores[idx])
             pct = int(min(99, max(50, raw_score * 100)))
 
-            # Referans film ile ortak öznitelikler (XAI)
             reasons = []
             common_genres = set(ref_movie.get("genres_list", [])) & set(row.get("genres_list", []))
             if common_genres:
@@ -334,10 +486,11 @@ class SemanticMovieRecommender:
                 reasons.append(f"Benzer Tema: {', '.join(list(common_kw)[:2])}")
 
             if not reasons:
-                reasons.append("Tematik İçerik Benzerliği")
+                reasons.append(f"Referans: {ref_movie.get('title')}")
 
             results.append({
                 "rank": rank,
+                "reference_matched": resolved_title,
                 "movie_id": int(row.get("movie_id", idx)),
                 "title": row.get("title", "Bilinmeyen"),
                 "release_year": int(row.get("release_year", 0)),
@@ -358,13 +511,9 @@ class SemanticMovieRecommender:
         """Kullanıcının sorgusuna göre Açıklanabilir Yapay Zeka (XAI) rozetleri üretir."""
         reasons = []
         genres = row.get("genres_list", [])
-        keywords = [k.lower() for k in row.get("keywords_list", [])]
-        overview = str(row.get("overview", "")).lower()
 
         if concepts:
-            matched_themes = []
-            for c in concepts[:3]:
-                matched_themes.append(c.capitalize())
+            matched_themes = [c.capitalize() for c in concepts[:3]]
             if matched_themes:
                 reasons.append(f"Tema: {', '.join(matched_themes)}")
 

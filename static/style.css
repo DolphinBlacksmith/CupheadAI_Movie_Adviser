@@ -1,5 +1,6 @@
 /* ==========================================================================
    CUPHEAD MOVIE ADVISER — 1930s FLEISCHER / RUBBER HOSE CSS THEME
+   Ferah, Okunabilir ve Modernize Edilmiş Tipografi
    ========================================================================== */
 
 :root {
@@ -7,17 +8,21 @@
   --ink-dark: #241c19;
   --paper-cream: #fbf5e5;
   --paper-aged: #f3e7cb;
-  --paper-dark: #dfcfab;
+  --paper-dark: #e8d9b8;
+  --paper-card: #fdf8eb;
   --cuphead-red: #b82828;
   --cuphead-red-hover: #9e1f1f;
-  --vintage-gold: #d49a26;
+  --vintage-gold: #c98e1f;
   --vintage-gold-light: #f7cb63;
   --border-thick: 3px solid var(--ink-black);
   --border-double: 4px double var(--ink-black);
   --shadow-comic: 4px 4px 0px var(--ink-black);
-  --shadow-comic-lg: 7px 7px 0px var(--ink-black);
+  --shadow-comic-lg: 8px 8px 0px var(--ink-black);
+  
+  /* Tipografi Hiyerarşisi */
   --font-title: 'Archivo Black', sans-serif;
-  --font-vintage: 'Special Elite', cursive;
+  --font-retro: 'Special Elite', cursive;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'Courier Prime', monospace;
 }
 
@@ -30,12 +35,14 @@
 body {
   background-color: #2b221f;
   background-image: radial-gradient(#3a2f2b 15%, transparent 16%), radial-gradient(#3a2f2b 15%, transparent 16%);
-  background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
   color: var(--ink-black);
-  font-family: var(--font-vintage);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
   min-height: 100vh;
-  padding: 20px;
+  padding: 24px;
   overflow-x: hidden;
   position: relative;
 }
@@ -49,9 +56,9 @@ body {
   height: 100vh;
   pointer-events: none;
   z-index: 9999;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.20) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
   background-size: 100% 3px, 6px 100%;
-  opacity: 0.75;
+  opacity: 0.65;
   transition: opacity 0.3s ease;
 }
 
@@ -59,37 +66,37 @@ body {
   opacity: 0;
 }
 
-/* Ana Sayfa Çerçevesi (Parchment Paper Canvas) */
+/* Ana Sayfa Çerçevesi (Geniş, Ferah Canvas) */
 .vintage-screen-frame {
-  max-width: 1300px;
+  max-width: 1420px;
   margin: 0 auto;
   background-color: var(--paper-cream);
   border: 5px solid var(--ink-black);
-  border-radius: 14px;
-  box-shadow: var(--shadow-comic-lg), 0 0 30px rgba(0,0,0,0.5);
-  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-comic-lg), 0 0 35px rgba(0,0,0,0.45);
+  padding: 32px 36px;
   position: relative;
   background-image: 
-    radial-gradient(var(--paper-aged) 10%, transparent 11%),
-    radial-gradient(var(--paper-aged) 10%, transparent 11%);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
+    radial-gradient(var(--paper-aged) 12%, transparent 13%),
+    radial-gradient(var(--paper-aged) 12%, transparent 13%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
 }
 
 /* 1930s Marquee Başlık */
 .marquee-header {
   border: var(--border-thick);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--paper-aged);
-  padding: 16px 20px;
-  margin-bottom: 24px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
   box-shadow: var(--shadow-comic);
 }
 
 .lightbulb-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   padding: 0 10px;
 }
 
@@ -104,12 +111,12 @@ body {
 }
 
 .bulb:nth-child(even) {
-  animation-delay: 1s;
+  animation-delay: 0.9s;
 }
 
 @keyframes bulb-flicker {
-  0% { opacity: 0.6; filter: brightness(0.8); }
-  50% { opacity: 1; filter: brightness(1.2); }
+  0% { opacity: 0.6; filter: brightness(0.85); }
+  50% { opacity: 1; filter: brightness(1.25); }
   100% { opacity: 0.7; filter: brightness(0.9); }
 }
 
@@ -117,35 +124,55 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
+/* Orijinal Cuphead Maskot Logosu */
 .cuphead-mascot-container {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.cuphead-mascot-svg {
-  filter: drop-shadow(3px 3px 0px var(--ink-black));
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.mascot-frame {
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  border: 3px solid var(--ink-black);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--ink-black);
+  background: #fff;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.cuphead-mascot-container:hover .cuphead-mascot-svg {
-  transform: rotate(-5deg) scale(1.08);
+.cuphead-mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cuphead-mascot-container:hover .mascot-frame {
+  transform: rotate(-6deg) scale(1.08);
 }
 
 .cuphead-speech {
   background: #fff;
-  border: var(--border-thick);
+  border: 2.5px solid var(--ink-black);
   border-radius: 12px;
-  padding: 6px 12px;
-  font-size: 13px;
+  padding: 8px 14px;
+  font-family: var(--font-retro);
+  font-size: 13.5px;
   font-weight: bold;
-  box-shadow: 2px 2px 0px var(--ink-black);
-  position: relative;
+  box-shadow: 3px 3px 0px var(--ink-black);
   white-space: nowrap;
+}
+
+.speech-sparkle {
+  color: var(--cuphead-red);
+  font-weight: bold;
 }
 
 .title-block {
@@ -155,15 +182,16 @@ body {
 
 .main-title {
   font-family: var(--font-title);
-  font-size: 38px;
+  font-size: 40px;
   letter-spacing: 2px;
   color: var(--cuphead-red);
   text-shadow: 3px 3px 0px var(--ink-black), -1px -1px 0px #fff;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .sub-title {
-  font-size: 13px;
+  font-family: var(--font-retro);
+  font-size: 13.5px;
   font-weight: bold;
   color: var(--ink-black);
   letter-spacing: 1px;
@@ -172,7 +200,7 @@ body {
 
 .header-actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 /* Retro Butonlar */
@@ -180,18 +208,19 @@ body {
   font-family: var(--font-title);
   font-size: 13px;
   letter-spacing: 0.5px;
-  padding: 10px 16px;
+  padding: 11px 18px;
   border: var(--border-thick);
   border-radius: 6px;
   background: var(--paper-cream);
   color: var(--ink-black);
   box-shadow: var(--shadow-comic);
   cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   text-decoration: none;
+  user-select: none;
 }
 
 .retro-btn:hover {
@@ -212,13 +241,13 @@ body {
 }
 
 .btn-report {
-  background: #395b77;
+  background: #345470;
   color: #fff;
   text-shadow: 1px 1px 0 var(--ink-black);
 }
 
 .btn-crt.active {
-  background: #2a7a40;
+  background: #256b37;
   color: #fff;
   text-shadow: 1px 1px 0 var(--ink-black);
 }
@@ -226,22 +255,22 @@ body {
 /* Sekmeler (Tabs) */
 .tabs-nav {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .tab-btn {
   flex: 1;
   font-family: var(--font-title);
   font-size: 15px;
-  padding: 14px 20px;
+  padding: 16px 24px;
   border: var(--border-thick);
   border-bottom: none;
   border-radius: 8px 8px 0 0;
   background: var(--paper-dark);
   color: var(--ink-black);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .tab-btn.active {
@@ -249,17 +278,17 @@ body {
   border-bottom: 4px solid var(--paper-aged);
   margin-bottom: -4px;
   color: var(--cuphead-red);
-  box-shadow: inset 0 3px 0 var(--cuphead-red);
+  box-shadow: inset 0 4px 0 var(--cuphead-red);
 }
 
 /* Arama Paneli */
 .search-panel {
   background: var(--paper-aged);
   border: var(--border-thick);
-  border-radius: 0 0 8px 8px;
-  padding: 24px;
+  border-radius: 0 0 10px 10px;
+  padding: 28px 32px;
   box-shadow: var(--shadow-comic);
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .tab-content {
@@ -273,67 +302,125 @@ body {
 .vintage-label {
   display: block;
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 14.5px;
   letter-spacing: 0.5px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   color: var(--ink-black);
 }
 
 .input-with-button {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: stretch;
+  position: relative;
 }
 
 #prompt-input, #movie-search-box {
   flex: 1;
-  font-family: var(--font-vintage);
+  font-family: var(--font-body);
   font-size: 16px;
-  padding: 14px;
+  line-height: 1.5;
+  padding: 16px 18px;
   border: var(--border-thick);
-  border-radius: 6px;
+  border-radius: 8px;
   background: #fff;
-  box-shadow: inset 2px 2px 0px rgba(0,0,0,0.1);
+  box-shadow: inset 2px 2px 0px rgba(0,0,0,0.08);
   resize: vertical;
 }
 
 #prompt-input:focus, #movie-search-box:focus {
   outline: none;
   border-color: var(--cuphead-red);
-  box-shadow: 0 0 0 3px rgba(184, 40, 40, 0.2);
+  box-shadow: 0 0 0 4px rgba(184, 40, 40, 0.2);
 }
 
 .btn-big-search {
   background: var(--cuphead-red);
   color: #fff;
   font-size: 16px;
-  padding: 0 24px;
+  padding: 0 28px;
   text-shadow: 1px 1px 0px var(--ink-black);
+  white-space: nowrap;
 }
 
 .btn-big-search:hover {
   background: var(--cuphead-red-hover);
 }
 
-/* Hazır Çipler */
+.search-hint {
+  font-size: 13px;
+  color: #554;
+  margin-top: 8px;
+}
+
+/* Canlı Öneri Dropdown (Live Suggestions) */
+.live-search-container {
+  position: relative;
+}
+
+.live-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: calc(100% - 190px);
+  max-height: 280px;
+  overflow-y: auto;
+  background: #fff;
+  border: 2px solid var(--ink-black);
+  border-radius: 6px;
+  box-shadow: var(--shadow-comic);
+  z-index: 100;
+  margin-top: 4px;
+}
+
+.live-suggestions.hidden {
+  display: none;
+}
+
+.suggestion-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  transition: background 0.1s;
+}
+
+.suggestion-item:hover {
+  background: var(--paper-dark);
+}
+
+.suggestion-alias {
+  font-size: 11.5px;
+  background: var(--vintage-gold);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-retro);
+}
+
+/* Hazır İlham Çipleri */
 .prompt-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .chip-label {
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #443;
 }
 
 .chip {
-  font-family: var(--font-vintage);
-  font-size: 12px;
-  font-weight: bold;
-  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
   border: 2px solid var(--ink-black);
   border-radius: 20px;
   background: #fff;
@@ -350,57 +437,58 @@ body {
 
 /* Filtre Akordiyonu */
 .filters-accordion {
-  margin-top: 18px;
+  margin-top: 22px;
   border-top: 2px dashed var(--ink-black);
-  padding-top: 14px;
+  padding-top: 16px;
 }
 
 .filters-summary {
   font-family: var(--font-title);
-  font-size: 13px;
+  font-size: 13.5px;
   cursor: pointer;
   color: var(--ink-dark);
   user-select: none;
 }
 
 .filters-body {
-  padding-top: 14px;
+  padding-top: 16px;
 }
 
 .genres-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-  margin-bottom: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
 }
 
 .genre-check-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .filter-group-row {
   display: flex;
-  gap: 24px;
+  gap: 32px;
   flex-wrap: wrap;
   align-items: center;
   border-top: 1px solid var(--paper-dark);
-  padding-top: 14px;
+  padding-top: 18px;
 }
 
 .filter-subgroup {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .filter-title {
   font-family: var(--font-title);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .highlight-val {
@@ -410,29 +498,31 @@ body {
 .year-inputs {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .year-inputs input {
-  width: 90px;
-  padding: 6px;
+  width: 95px;
+  padding: 8px 10px;
   border: 2px solid var(--ink-black);
   border-radius: 4px;
   font-family: var(--font-mono);
+  font-size: 14px;
 }
 
 .retro-select {
-  padding: 8px;
+  padding: 9px 12px;
   border: 2px solid var(--ink-black);
   border-radius: 4px;
   font-family: var(--font-title);
+  font-size: 13px;
   background: #fff;
 }
 
 /* Yükleniyor Spinner */
 .loading-container {
   text-align: center;
-  padding: 40px;
+  padding: 50px 20px;
 }
 
 .loading-container.hidden {
@@ -440,8 +530,8 @@ body {
 }
 
 .vintage-reel-spinner {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   margin: 0 auto 16px;
   border: 6px solid var(--ink-black);
   border-top: 6px solid var(--cuphead-red);
@@ -456,13 +546,13 @@ body {
 
 .loading-text {
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: 1px;
 }
 
 /* Sonuçlar Bölümü */
 .results-section {
-  margin-bottom: 30px;
+  margin-bottom: 36px;
 }
 
 .results-header {
@@ -470,39 +560,40 @@ body {
   justify-content: space-between;
   align-items: center;
   border-bottom: var(--border-double);
-  padding-bottom: 8px;
-  margin-bottom: 20px;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
 }
 
 .results-heading {
   font-family: var(--font-title);
-  font-size: 22px;
+  font-size: 24px;
   color: var(--ink-black);
   letter-spacing: 1px;
 }
 
 .results-badge {
   font-family: var(--font-mono);
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 13px;
   background: var(--vintage-gold);
   color: #fff;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 5px 12px;
+  border-radius: 14px;
   border: 2px solid var(--ink-black);
 }
 
-/* Film Kartları Grid */
+/* Film Kartları Grid - Daha Ferah ve Geniş */
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+  gap: 24px;
 }
 
 /* Vintage Film Kartı */
 .movie-card {
-  background: var(--paper-aged);
+  background: var(--paper-card);
   border: var(--border-thick);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: var(--shadow-comic);
   overflow: hidden;
   display: flex;
@@ -512,25 +603,26 @@ body {
 }
 
 .movie-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-comic-lg);
 }
 
 .card-top {
   display: flex;
-  gap: 14px;
-  padding: 14px;
+  gap: 16px;
+  padding: 18px;
   border-bottom: 2px dashed var(--ink-black);
+  background: #fff;
 }
 
 .poster-frame {
-  width: 110px;
-  min-width: 110px;
-  height: 160px;
+  width: 125px;
+  min-width: 125px;
+  height: 185px;
   border: 3px solid var(--ink-black);
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
-  background: #000;
+  background: #111;
   box-shadow: 2px 2px 0px var(--ink-black);
 }
 
@@ -538,6 +630,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .poster-fallback {
@@ -550,26 +643,28 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 6px;
-  font-size: 11px;
+  padding: 8px;
+  font-size: 12px;
 }
 
 .card-meta {
   flex: 1;
+  min-width: 0;
 }
 
 .card-title {
   font-family: var(--font-title);
-  font-size: 18px;
-  line-height: 1.2;
+  font-size: 19px;
+  line-height: 1.25;
   margin-bottom: 6px;
   color: var(--cuphead-red);
+  word-break: break-word;
 }
 
 .card-info {
-  font-size: 13px;
-  margin-bottom: 6px;
-  color: #443;
+  font-size: 13.5px;
+  color: #4a403d;
+  margin-bottom: 4px;
 }
 
 .match-ribbon {
@@ -578,41 +673,43 @@ body {
   color: #fff;
   font-family: var(--font-title);
   font-size: 12px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border: 2px solid var(--ink-black);
   border-radius: 4px;
   box-shadow: 1px 1px 0px var(--ink-black);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .xai-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 5px;
+  margin-top: 8px;
 }
 
 .xai-badge {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--paper-aged);
   border: 1.5px solid var(--ink-black);
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-radius: 4px;
 }
 
 .card-body {
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.4;
+  padding: 16px 18px;
+  font-size: 14px;
+  line-height: 1.55;
   color: #2b2320;
   flex: 1;
 }
 
 .card-director {
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
 }
 
 .card-overview {
@@ -624,25 +721,23 @@ body {
 }
 
 .card-footer {
-  padding: 10px 14px;
+  padding: 12px 18px;
   background: var(--paper-dark);
   border-top: var(--border-thick);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .btn-add-ticket {
   width: 100%;
   background: #fff;
-  border: 2px solid var(--ink-black);
+  border: 2.5px solid var(--ink-black);
   font-family: var(--font-title);
-  font-size: 12px;
-  padding: 8px;
-  border-radius: 4px;
+  font-size: 13px;
+  padding: 10px;
+  border-radius: 6px;
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--ink-black);
   transition: all 0.15s ease;
+  user-select: none;
 }
 
 .btn-add-ticket:hover {
@@ -651,58 +746,75 @@ body {
   transform: translate(-1px, -1px);
 }
 
+.btn-add-ticket.saved {
+  background: #256b37;
+  color: #fff;
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 50px 20px;
+  padding: 60px 24px;
   background: var(--paper-aged);
-  border: 2px dashed var(--ink-black);
-  border-radius: 8px;
+  border: 3px dashed var(--ink-black);
+  border-radius: 12px;
 }
 
-.empty-cuphead-icon {
-  font-size: 54px;
-  margin-bottom: 12px;
+.empty-cuphead-frame {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border: 4px solid var(--ink-black);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--ink-black);
+}
+
+.empty-mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .empty-msg {
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-dark);
 }
 
 /* Footer */
 .vintage-footer {
   border-top: var(--border-double);
-  padding-top: 16px;
+  padding-top: 20px;
   text-align: center;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .footer-decor {
-  font-size: 16px;
-  margin-bottom: 6px;
+  font-size: 18px;
+  margin-bottom: 8px;
   color: var(--cuphead-red);
 }
 
 .credits {
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 6px;
+  font-size: 12.5px;
   color: #554;
 }
 
-/* Modallar (Tickets & Benchmark) */
+/* Modallar */
 .modal-backdrop {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(20, 15, 14, 0.85);
+  background: rgba(15, 12, 11, 0.88);
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
 }
 
 .modal-backdrop.hidden {
@@ -712,11 +824,11 @@ body {
 .modal-card {
   background: var(--paper-cream);
   border: 5px solid var(--ink-black);
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: var(--shadow-comic-lg);
   width: 100%;
-  max-width: 800px;
-  max-height: 85vh;
+  max-width: 900px;
+  max-height: 88vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -726,14 +838,14 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
+  padding: 18px 24px;
   background: var(--paper-dark);
   border-bottom: var(--border-thick);
 }
 
 .modal-title {
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .btn-close-modal {
@@ -741,33 +853,40 @@ body {
   color: #fff;
   border: 2px solid var(--ink-black);
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
 }
 
-/* Vintage Sinema Bileti (Ticket Styling) */
+/* ==========================================================================
+   VINTAGE SİNEMA BİLETİ (TICKET DRAWER) — FERAH & METİN KAYMASI GİDERİLDİ
+   ========================================================================== */
 .ticket-list {
-  padding: 20px;
+  padding: 24px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .vintage-ticket {
   display: flex;
-  background: var(--paper-aged);
-  border: 3px solid var(--ink-black);
-  border-radius: 8px;
-  box-shadow: 4px 4px 0px var(--ink-black);
+  align-items: stretch;
+  background: var(--paper-card);
+  border: 3.5px solid var(--ink-black);
+  border-radius: 12px;
+  box-shadow: var(--shadow-comic);
   position: relative;
   overflow: hidden;
+  min-height: 140px;
 }
 
+/* Sol Bilet Koçanı (Stub) */
 .ticket-stub {
-  width: 90px;
+  width: 110px;
+  min-width: 110px;
   background: var(--cuphead-red);
   color: #fff;
   border-right: 3px dashed var(--ink-black);
@@ -775,55 +894,128 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 12px 8px;
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 15px;
   text-align: center;
+  line-height: 1.2;
+  user-select: none;
 }
 
+.ticket-stub-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+/* Orta Bilet İçeriği */
 .ticket-main {
   flex: 1;
-  padding: 12px 16px;
+  min-width: 0; /* Flexbox text overflow engelleme kuralı */
+  padding: 16px 20px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.ticket-poster-frame {
+  width: 75px;
+  min-width: 75px;
+  height: 110px;
+  border: 2px solid var(--ink-black);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+.ticket-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-details {
+  flex: 1;
+  min-width: 0; /* Başlık ve metin kaymasını kesinlikle engeller */
 }
 
 .ticket-title {
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: 19px;
+  line-height: 1.3;
   color: var(--ink-black);
+  word-break: break-word;
+  margin-bottom: 4px;
 }
 
 .ticket-meta {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4a403d;
+  margin-bottom: 6px;
+}
+
+.ticket-overview {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Sağ İşlem Alanı */
+.ticket-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px 18px 16px 0;
+  min-width: 135px;
+}
+
+.ticket-match-badge {
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: #554;
-  margin: 4px 0;
+  font-weight: 700;
+  background: var(--vintage-gold);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink-black);
+  white-space: nowrap;
 }
 
 .btn-delete-ticket {
-  align-self: flex-end;
   background: #fff;
   border: 2px solid var(--ink-black);
-  font-family: var(--font-vintage);
-  font-size: 12px;
-  font-weight: bold;
-  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink-black);
+  transition: all 0.15s ease;
+  white-space: nowrap;
 }
 
 .btn-delete-ticket:hover {
   background: var(--cuphead-red);
   color: #fff;
+  transform: translate(-1px, -1px);
 }
 
 /* Benchmark Stats Cards */
 .benchmark-summary-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding: 16px 20px;
+  gap: 14px;
+  padding: 18px 24px;
   background: var(--paper-aged);
   border-bottom: 2px solid var(--ink-black);
 }
@@ -831,8 +1023,8 @@ body {
 .stat-card {
   background: #fff;
   border: 2px solid var(--ink-black);
-  border-radius: 6px;
-  padding: 10px;
+  border-radius: 8px;
+  padding: 12px;
   text-align: center;
   box-shadow: 2px 2px 0 var(--ink-black);
 }
@@ -840,49 +1032,28 @@ body {
 .stat-num {
   display: block;
   font-family: var(--font-title);
-  font-size: 20px;
+  font-size: 22px;
   color: var(--cuphead-red);
 }
 
 .stat-desc {
-  font-size: 11px;
-  font-weight: bold;
+  font-size: 12px;
+  font-weight: 700;
   color: #444;
 }
 
 .report-content-scroll {
-  padding: 20px;
+  padding: 24px;
   overflow-y: auto;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.markdown-body pre {
-  background: #1e1917;
-  color: #f7cb63;
-  padding: 12px;
-  border-radius: 6px;
-  overflow-x: auto;
-}
-
-.markdown-body table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-.markdown-body th, .markdown-body td {
-  border: 1px solid var(--ink-black);
-  padding: 8px;
-  text-align: left;
-}
-
-.markdown-body th {
-  background: var(--paper-dark);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
+/* Responsive Düzen */
+@media (max-width: 900px) {
+  .vintage-screen-frame {
+    padding: 20px;
+  }
   .header-content {
     flex-direction: column;
     text-align: center;
@@ -895,5 +1066,20 @@ body {
   }
   .benchmark-summary-cards {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .vintage-ticket {
+    flex-direction: column;
+  }
+  .ticket-stub {
+    width: 100%;
+    border-right: none;
+    border-bottom: 3px dashed var(--ink-black);
+    padding: 8px;
+  }
+  .ticket-actions {
+    padding: 12px 16px;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
   }
 }

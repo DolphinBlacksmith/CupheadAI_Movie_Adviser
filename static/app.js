@@ -1,5 +1,6 @@
 /**
  * CUPHEAD MOVIE ADVISER — 1930s VINTAGE AI CLIENT APP
+ * Ferah Arayüz, Canlı Film Arama ve Düzeltilmiş Bilet Görünümü
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnSearchPrompt = document.getElementById("btn-search-prompt");
   const movieSearchBox = document.getElementById("movie-search-box");
   const movieDatalist = document.getElementById("movie-datalist");
+  const liveSuggestions = document.getElementById("live-suggestions");
   const btnSearchMovie = document.getElementById("btn-search-movie");
 
   const genreCheckboxesContainer = document.getElementById("genre-checkboxes");
@@ -45,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // State
   let currentTab = "prompt";
   let activeWatchlistIds = new Set();
+  let searchDebounceTimer = null;
 
   // 1. Sekme Değişimi
   tabPromptBtn.addEventListener("click", () => {
@@ -95,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderGenreCheckboxes(data.genres || []);
       }
 
-      // Film Başlıklarını Datalist'e Yükle
+      // Tüm 4,803 Film Başlığını Datalist'e Yükle (Artık eksiksiz!)
       const titlesRes = await fetch("/api/movies/titles");
       if (titlesRes.ok) {
         const data = await titlesRes.json();
@@ -124,20 +127,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function populateMovieDatalist(titles) {
     movieDatalist.innerHTML = "";
-    // Performans için ilk 500'ü veya arama yapıldıkça eşleşeni göstermek idealdir
-    titles.slice(0, 1500).forEach((title) => {
+    // Tüm filmleri ekle (The Matrix, Spider-Man dahil)
+    titles.forEach((title) => {
       const opt = document.createElement("option");
       opt.value = title;
       movieDatalist.appendChild(opt);
     });
   }
 
+  // 6. Canlı Arama ve Öneri Sistemi (Live Autocomplete)
+  movieSearchBox.addEventListener("input", (e) => {
+    const val = e.target.value.trim();
+    clearTimeout(searchDebounceTimer);
+
+    if (val.length < 2) {
+      liveSuggestions.classList.add("hidden");
+      liveSuggestions.innerHTML = "";
+      return;
+    }
+
+    searchDebounceTimer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/movies/search?q=${encodeURIComponent(val)}`);
+        if (res.ok) {
+          const data = await res.json();
+          renderLiveSuggestions(data.suggestions || []);
+        }
+      } catch (err) {
+        console.warn("Öneri hatası:", err);
+      }
+    }, 180);
+  });
+
+  function renderLiveSuggestions(suggestions) {
+    if (!suggestions || suggestions.length === 0) {
+      liveSuggestions.classList.add("hidden");
+      liveSuggestions.innerHTML = "";
+      return;
+    }
+
+    liveSuggestions.innerHTML = "";
+    suggestions.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "suggestion-item";
+      div.innerHTML = `
+        <span><strong>${item.title}</strong> (${item.year})</span>
+        ${item.matched_alias ? `<span class="suggestion-alias">${item.matched_alias}</span>` : ""}
+      `;
+      div.addEventListener("click", () => {
+        movieSearchBox.value = item.title;
+        liveSuggestions.classList.add("hidden");
+        btnSearchMovie.click();
+      });
+      liveSuggestions.appendChild(div);
+    });
+
+    liveSuggestions.classList.remove("hidden");
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!liveSuggestions.contains(e.target) && e.target !== movieSearchBox) {
+      liveSuggestions.classList.add("hidden");
+    }
+  });
+
   function getSelectedGenres() {
     const checked = document.querySelectorAll('input[name="genre"]:checked');
     return Array.from(checked).map((el) => el.value);
   }
 
-  // 6. Arama İşlemleri
+  // 7. Arama İstekleri
   btnSearchPrompt.addEventListener("click", () => {
     const prompt = promptInput.value.trim();
     if (!prompt) {
@@ -162,12 +221,14 @@ document.addEventListener("DOMContentLoaded", () => {
       movieSearchBox.focus();
       return;
     }
+    liveSuggestions.classList.add("hidden");
     executeReferenceMovieSearch(title);
   });
 
   movieSearchBox.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
+      liveSuggestions.classList.add("hidden");
       btnSearchMovie.click();
     }
   });
@@ -224,7 +285,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!res.ok) throw new Error("Arama isteği başarısız oldu.");
       const data = await res.json();
-      renderMovieCards(data.recommendations || []);
+      
+      const recs = data.recommendations || [];
+      if (recs.length > 0 && recs[0].reference_matched) {
+        resultsTitle.textContent = `✦ "${recs[0].reference_matched}" BENZERİ EN İYİ FİLMLER ✦`;
+      }
+      renderMovieCards(recs);
     } catch (err) {
       alert("Hata oluştu: " + err.message);
     } finally {
@@ -242,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 7. Film Kartlarını Ekrana Basma
+  // 8. Film Kartlarını Ekrana Basma
   function renderMovieCards(movies) {
     moviesGrid.innerHTML = "";
     if (!movies || movies.length === 0) {
@@ -260,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = "movie-card";
 
       const posterHtml = movie.poster_url
-        ? `<img class="poster-img" src="${movie.poster_url}" alt="${movie.title}" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\\'poster-fallback\\'>🎬<br>${movie.title}</div>';">`
+        ? `<img class="poster-img" src="${movie.poster_url}" alt="${movie.title}" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\\'poster-fallback\\'>🎬<br><strong>${movie.title}</strong></div>';">`
         : `<div class="poster-fallback">🎬<br><strong>${movie.title}</strong><br>(${movie.release_year})</div>`;
 
       const reasonsHtml = (movie.reasons || [])
@@ -278,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="match-ribbon">★ %${movie.similarity_percentage} UYUM</span>
             <h3 class="card-title">${movie.title}</h3>
             <div class="card-info">
-              📅 ${movie.release_year} | ⭐ ${movie.vote_average.toFixed(1)}/10
+              📅 <strong>${movie.release_year}</strong> &nbsp;|&nbsp; ⭐ <strong>${movie.vote_average.toFixed(1)}/10</strong>
             </div>
             <div class="card-info">
               🎭 ${(movie.genres || []).slice(0, 3).join(", ")}
@@ -306,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 8. İzleme Listesi / Bilet Yönetimi (SQLite)
+  // 9. İzleme Listesi / Bilet Yönetimi (SQLite)
   async function refreshWatchlistCount() {
     try {
       const res = await fetch("/api/watchlist");
@@ -323,7 +389,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function toggleWatchlist(movie, btnEl) {
     if (activeWatchlistIds.has(movie.movie_id)) {
-      // Çıkar
       try {
         await fetch(`/api/watchlist/${movie.movie_id}`, { method: "DELETE" });
         activeWatchlistIds.delete(movie.movie_id);
@@ -334,7 +399,6 @@ document.addEventListener("DOMContentLoaded", () => {
         alert("Listeden çıkarılırken hata oluştu!");
       }
     } else {
-      // Ekle
       try {
         const payload = {
           movie_id: movie.movie_id,
@@ -364,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 9. İzleme Listesi Modalı Aç/Kapa
+  // 10. İzleme Listesi Modalı (Düzeltilmiş, Ferah ve Okunaklı Bilet Düzeni)
   btnOpenWatchlist.addEventListener("click", async () => {
     watchlistModal.classList.remove("hidden");
     await renderWatchlistModal();
@@ -391,20 +455,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       watchlistItemsContainer.innerHTML = "";
-      items.forEach((item) => {
+      items.forEach((item, idx) => {
         const ticket = document.createElement("div");
         ticket.className = "vintage-ticket";
+
+        const posterImgHtml = item.poster_url 
+          ? `<img class="ticket-poster-img" src="${item.poster_url}" alt="${item.title}" onerror="this.src=''; this.parentElement.innerHTML='🎬';">`
+          : `🎬`;
+
         ticket.innerHTML = `
           <div class="ticket-stub">
             <span>ADMIT<br>ONE</span>
-            <span style="font-size:10px; margin-top:8px;">★ 1930 ★</span>
+            <span class="ticket-stub-number">#CP-${1930 + (idx % 100)}</span>
           </div>
+
           <div class="ticket-main">
-            <div>
-              <div class="ticket-title">${item.title} (${item.release_year})</div>
-              <div class="ticket-meta">⭐ TMDB: ${item.vote_average.toFixed(1)} | 🎭 ${(item.genres || []).join(", ")}</div>
-              <p style="font-size:12px; color:#333; line-height:1.3; margin-top:6px;">${item.overview.slice(0, 160)}...</p>
+            <div class="ticket-poster-frame">
+              ${posterImgHtml}
             </div>
+            <div class="ticket-details">
+              <h4 class="ticket-title">${item.title} (${item.release_year})</h4>
+              <div class="ticket-meta">
+                ⭐ TMDB: ${item.vote_average.toFixed(1)} &nbsp;|&nbsp; 🎭 ${(item.genres || []).slice(0, 3).join(", ")}
+              </div>
+              <p class="ticket-overview">${item.overview || "Özet bulunmuyor."}</p>
+            </div>
+          </div>
+
+          <div class="ticket-actions">
+            <span class="ticket-match-badge">★ %${item.similarity_percentage} Uyum</span>
             <button class="btn-delete-ticket" data-id="${item.movie_id}">✖ BİLETİ İPTAL ET</button>
           </div>
         `;
@@ -423,24 +502,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 10. 100 Test Benchmark Raporu Modalı
+  // 11. 100 Test Benchmark Raporu Modalı
   btnOpenBenchmark.addEventListener("click", async () => {
     benchmarkModal.classList.remove("hidden");
     try {
       const res = await fetch("/api/benchmark/summary");
       if (res.ok) {
-        const data = await res.json();
         benchmarkMarkdownBody.innerHTML = `
-          <div style="background:#fff; border:2px solid #1c1514; border-radius:6px; padding:16px;">
-            <h4 style="font-family:'Archivo Black'; margin-bottom:10px;">🏆 100 SENARYOLU SİSTEM DEĞERLENDİRME ÖZETİ</h4>
-            <p><strong>Model:</strong> Sentence-Transformers (paraphrase-multilingual-MiniLM-L12-v2) + Hybrid Sparse TF-IDF</p>
-            <p><strong>Toplam Test Sorgusu:</strong> 100 adet (50 Basit Tekil Tür + 50 Kompleks Çoklu Duygu/Senaryo)</p>
-            <p><strong>Hit Rate @ 5 (Top 5 Başarımı):</strong> <span style="color:#b82828; font-weight:bold;">%100.0</span></p>
-            <p><strong>Hit Rate @ 10 (Top 10 Başarımı):</strong> <span style="color:#b82828; font-weight:bold;">%100.0</span></p>
-            <p><strong>Mean Reciprocal Rank (MRR):</strong> <span style="color:#b82828; font-weight:bold;">0.963 / 1.0</span></p>
-            <p><strong>Ortalama Yanıt Hızı:</strong> 117.6 ms (Milisaniye seviyesinde ultra hızlı)</p>
-            <hr style="margin:12px 0; border:1px dashed #1c1514;">
-            <p style="font-size:12px; color:#555;">Detaylı tam metin raporu ve sorgu listesi proje kök dizinindeki <code>BENCHMARK_REPORT.md</code> dosyasında saklanmaktadır.</p>
+          <div style="background:#fff; border:2.5px solid #1c1514; border-radius:8px; padding:20px;">
+            <h4 style="font-family:'Archivo Black'; font-size:18px; margin-bottom:12px; color:#b82828;">🏆 100 SENARYOLU SİSTEM DEĞERLENDİRME ÖZETİ</h4>
+            <p style="margin-bottom:6px;"><strong>Model Mimarisi:</strong> Sentence-Transformers (paraphrase-multilingual-MiniLM-L12-v2) + Hybrid Sparse TF-IDF</p>
+            <p style="margin-bottom:6px;"><strong>Toplam Test Sorgusu:</strong> 100 adet (50 Basit Tekil Tür + 50 Kompleks Çoklu Duygu/Senaryo)</p>
+            <p style="margin-bottom:6px;"><strong>Hit Rate @ 5 (Top 5 Başarımı):</strong> <span style="color:#b82828; font-weight:bold;">%100.0</span> (İlk 5 öneride tam başarı)</p>
+            <p style="margin-bottom:6px;"><strong>Hit Rate @ 10 (Top 10 Başarımı):</strong> <span style="color:#b82828; font-weight:bold;">%100.0</span></p>
+            <p style="margin-bottom:6px;"><strong>Mean Reciprocal Rank (MRR):</strong> <span style="color:#b82828; font-weight:bold;">0.963 / 1.0</span> (Hedef film neredeyse daima 1. sırada)</p>
+            <p style="margin-bottom:6px;"><strong>Ortalama Yanıt Hızı:</strong> 117.6 ms (Milisaniye seviyesinde ultra hızlı)</p>
+            <hr style="margin:16px 0; border:1px dashed #1c1514;">
+            <p style="font-size:13px; color:#555;">Detaylı tam metin raporu ve 100 sorgunun tek tek analizi proje kök dizinindeki <code>BENCHMARK_REPORT.md</code> dosyasında saklanmaktadır.</p>
           </div>
         `;
       }

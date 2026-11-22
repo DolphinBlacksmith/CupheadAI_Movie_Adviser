@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🎬 CUPHEAD MOVIE ADVISER — 1930s Vintage AI Cinema</title>
   
-  <!-- Google Fonts: Archivo Black & Special Elite -->
+  <!-- Google Fonts: Archivo Black (Retro Başlıklar), Special Elite (Daktilo Efekti), Plus Jakarta Sans (Ferah & Okunabilir Metin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-  <!-- Retro CRT Scanlines & Grain Overlay (Açılıp Kapatılabilir) -->
+  <!-- Retro CRT Scanlines & Film Grain Overlay (Açılıp Kapatılabilir) -->
   <div id="crt-overlay" class="crt-overlay"></div>
   <div id="film-grain" class="film-grain"></div>
 
-  <!-- Sayfa Çerçevesi (1930s Rubber Hose Frame) -->
+  <!-- Sayfa Çerçevesi (1930s Rubber Hose Frame - Geniş ve Ferah) -->
   <div class="vintage-screen-frame">
 
     <!-- Üst Başlık ve Marquee Işıkları -->
@@ -29,34 +29,18 @@
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
 
       <div class="header-content">
-        <!-- Cuphead Maskot Logosu -->
+        <!-- Orijinal Cuphead AI Maskot Logosu -->
         <div class="cuphead-mascot-container">
-          <svg class="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
-            <!-- Pipet -->
-            <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
-            <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
-            <!-- Kupa Gövdesi (Kafa) -->
-            <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
-            <!-- Kupa Kulpu -->
-            <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
-            <!-- Gözler (Pie Eyes) -->
-            <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
-            <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
-            <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
-            <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
-            <!-- Kırmızı Burun -->
-            <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
-            <!-- Geniş Gülümseme -->
-            <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
-            <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
-            <!-- Yanak Gamzeleri -->
-            <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
-            <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
-          </svg>
-          <div class="cuphead-speech">"A swell flick for ya!"</div>
+          <div class="mascot-frame">
+            <img src="/static/cuphead_mascot.jpg" alt="Cuphead AI Advisor" class="cuphead-mascot-img">
+          </div>
+          <div class="cuphead-speech">
+            <span class="speech-sparkle">✦</span> "Sinema laboratuvarına hoş geldin!"
+          </div>
         </div>
 
         <div class="title-block">
@@ -99,10 +83,10 @@
         <div id="tab-prompt-content" class="tab-content active">
           <div class="prompt-input-wrapper">
             <label for="prompt-input" class="vintage-label">
-              🎭 İZLEMEK İSTEDİĞİN FİLMİN ATMOSFERİNİ, TEMASINI VEYA SENARYOSUNU YAZ:
+              🎭 İZLEMEK İSTEDİĞİN FİLMİN ATMOSFERİNİ, TEMASINI VEYA SENARYOSUNU ANLAT:
             </label>
             <div class="input-with-button">
-              <textarea id="prompt-input" rows="3" placeholder="Örnek: ortaçağda geçen büyücü filmi izlemek istiyorum ya da yağmurlu gecede geçen dedektif neo-noir..."></textarea>
+              <textarea id="prompt-input" rows="3" placeholder="Örnek: ortaçağda geçen büyücü filmi izlemek istiyorum ya da yağmurlu gecede geçen dedektif neo-noir cinayeti..."></textarea>
               <button id="btn-search-prompt" class="retro-btn btn-big-search">
                 <span class="search-hand">👉</span> TAVSİYE BUL!
               </button>
@@ -110,12 +94,12 @@
             
             <!-- Hızlı İlham Veren Hazır Çipler (Chips) -->
             <div class="prompt-chips">
-              <span class="chip-label">Örnek Fikirler:</span>
+              <span class="chip-label">Örnek İlhamlar:</span>
               <button class="chip" data-prompt="ortaçağda geçen büyücü filmi izlemek istiyorum">🧙‍♂️ Ortaçağ Büyücü Filmi</button>
               <button class="chip" data-prompt="yapay zekaya aşık olan yalnız bir adam">🤖 Yapay Zekaya Aşık Yalnız Adam</button>
               <button class="chip" data-prompt="yağmurlu gece dedektif cinayet gizemi neo-noir">🌧️ Yağmurlu Gece Neo-Noir</button>
               <button class="chip" data-prompt="uzayda tek başına mahsur kalan astronot hayatta kalma">🚀 Uzayda Mahsur Astronot</button>
-              <button class="chip" data-prompt="rüya içinde rüya ve gerçekliğin sorgulandığı psikolojik gerilim">🌀 Rüya İçinde Rüya / Zihin</button>
+              <button class="chip" data-prompt="rüya içinde rüya ve gerçekliğin sorgulandığı psikolojik gerilim">🌀 Rüya İçinde Rüya</button>
               <button class="chip" data-prompt="ters köşe sonlu cinayet soruşturması ve şok edici gerçek">⚡ Ters Köşe Cinayet</button>
             </div>
           </div>
@@ -124,16 +108,18 @@
         <!-- Tab 2: Referans Film Arama -->
         <div id="tab-reference-content" class="tab-content">
           <div class="reference-input-wrapper">
-            <label for="movie-select" class="vintage-label">
-              🎞️ SEVDİĞİN BİR REFERANS FİLMİ SEÇ (4,803 FİLM ARASINDAN):
+            <label for="movie-search-box" class="vintage-label">
+              🎞️ SEVDİĞİN BİR REFERANS FİLMİ SEÇ (TÜRKÇE VEYA İNGİLİZCE YAZABİLİRSİN):
             </label>
-            <div class="input-with-button">
-              <input type="text" id="movie-search-box" list="movie-datalist" placeholder="Film adı yazarak arayın (Örn: Inception, The Dark Knight, Avatar, Toy Story)...">
+            <div class="input-with-button live-search-container">
+              <input type="text" id="movie-search-box" list="movie-datalist" autocomplete="off" placeholder="Örnek: Örümcek Adam, Matrix, Inception, The Dark Knight, Yüzüklerin Efendisi...">
               <datalist id="movie-datalist"></datalist>
+              <div id="live-suggestions" class="live-suggestions hidden"></div>
               <button id="btn-search-movie" class="retro-btn btn-big-search">
                 <span class="search-hand">👉</span> BENZERLERİNİ BUL!
               </button>
             </div>
+            <p class="search-hint">💡 <em>"Örümcek Adam", "Matrix", "Yıldız Savaşları", "Başlangıç" gibi Türkçe veya İngilizce başlıkları doğrudan yazabilirsiniz.</em></p>
           </div>
         </div>
 
@@ -198,8 +184,10 @@
         </div>
 
         <div id="empty-state" class="empty-state">
-          <div class="empty-cuphead-icon">🎬</div>
-          <p class="empty-msg">Yukarıdaki kutuya dilediğin gibi bir film atmosferi yaz veya hazır öneri butonlarına tıkla!</p>
+          <div class="empty-cuphead-frame">
+            <img src="/static/cuphead_mascot.jpg" alt="Cuphead AI" class="empty-mascot-img">
+          </div>
+          <p class="empty-msg">Yukarıdaki kutuya dilediğin gibi bir film atmosferi yaz veya popüler örneklerden birini seç!</p>
         </div>
       </section>
 
@@ -209,12 +197,12 @@
     <footer class="vintage-footer">
       <div class="footer-decor">✦ ✦ ✦</div>
       <p><strong>Beykoz Üniversitesi Mühendislik ve Mimarlık Fakültesi</strong> — Yapay Zeka Teknolojileri Dönem Projesi</p>
-      <p class="credits">Geliştiriciler: <strong>Yunus Emre Demirci & Hasan Bilal Gedikli</strong> | Model: <em>paraphrase-multilingual-MiniLM-L12-v2 + Hybrid TF-IDF</em></p>
+      <p class="credits">Geliştiriciler: <strong>Yunus Emre Demirci & Hasan Bilal Gedikli</strong> | Model: <em>paraphrase-multilingual-MiniLM-L12-v2 + Hybrid Sparse TF-IDF</em></p>
     </footer>
 
   </div>
 
-  <!-- İzleme Listesi Çekmecesi (Watchlist Modal / Ticket Drawer) -->
+  <!-- İzleme Listesi Çekmecesi (Watchlist Modal / Ticket Drawer - Geniş ve Okunaklı) -->
   <div id="watchlist-modal" class="modal-backdrop hidden">
     <div class="modal-card ticket-drawer">
       <div class="modal-header">

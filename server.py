@@ -136,6 +136,13 @@ def get_movie_titles():
     titles = sorted(recommender.movies_df["title"].dropna().unique().tolist())
     return {"count": len(titles), "titles": titles}
 
+@app.get("/api/movies/search")
+def search_movies_api(q: str = Query("", min_length=1)):
+    """Canlı anlık tamamlama ve film arama önerileri döner."""
+    suggestions = recommender.search_movie_suggestions(q, limit=15)
+    return {"query": q, "suggestions": suggestions}
+
+
 @app.get("/api/genres")
 def get_genres():
     """Tüm mevcut film türlerini döner."""
@@ -294,4 +301,5 @@ def serve_index():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("server.py:app", host="0.0.0.0", port=8501, reload=True)
+    uvicorn.run("server:app", host="0.0.0.0", port=8501, reload=False)
+
