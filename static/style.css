@@ -128,34 +128,20 @@ body {
   flex-wrap: wrap;
 }
 
-/* Orijinal Cuphead Maskot Logosu */
+/* Orijinal El Çizimi Cuphead Maskot Logosu (SVG) */
 .cuphead-mascot-container {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.mascot-frame {
-  width: 82px;
-  height: 82px;
-  min-width: 82px;
-  border: 3px solid var(--ink-black);
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 3px 3px 0 var(--ink-black);
-  background: #fff;
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.cuphead-mascot-svg {
+  filter: drop-shadow(3px 3px 0px var(--ink-black));
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.cuphead-mascot-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cuphead-mascot-container:hover .mascot-frame {
-  transform: rotate(-6deg) scale(1.08);
+.cuphead-mascot-container:hover .cuphead-mascot-svg {
+  transform: rotate(-5deg) scale(1.08);
 }
 
 .cuphead-speech {
@@ -388,7 +374,8 @@ body {
   transition: background 0.1s;
 }
 
-.suggestion-item:hover {
+.suggestion-item:hover,
+.suggestion-item.active {
   background: var(--paper-dark);
 }
 
@@ -760,20 +747,9 @@ body {
   border-radius: 12px;
 }
 
-.empty-cuphead-frame {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 16px;
-  border: 4px solid var(--ink-black);
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 4px 4px 0 var(--ink-black);
-}
-
-.empty-mascot-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.empty-cuphead-icon {
+  font-size: 56px;
+  margin-bottom: 14px;
 }
 
 .empty-msg {

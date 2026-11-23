@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const promptInput = document.getElementById("prompt-input");
   const btnSearchPrompt = document.getElementById("btn-search-prompt");
   const movieSearchBox = document.getElementById("movie-search-box");
-  const movieDatalist = document.getElementById("movie-datalist");
   const liveSuggestions = document.getElementById("live-suggestions");
   const btnSearchMovie = document.getElementById("btn-search-movie");
 
@@ -98,13 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
         renderGenreCheckboxes(data.genres || []);
       }
 
-      // Tüm 4,803 Film Başlığını Datalist'e Yükle (Artık eksiksiz!)
-      const titlesRes = await fetch("/api/movies/titles");
-      if (titlesRes.ok) {
-        const data = await titlesRes.json();
-        populateMovieDatalist(data.titles || []);
-      }
-
       // İzleme Listesi Sayısını Güncelle
       refreshWatchlistCount();
     } catch (err) {
@@ -125,20 +117,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function populateMovieDatalist(titles) {
-    movieDatalist.innerHTML = "";
-    // Tüm filmleri ekle (The Matrix, Spider-Man dahil)
-    titles.forEach((title) => {
-      const opt = document.createElement("option");
-      opt.value = title;
-      movieDatalist.appendChild(opt);
-    });
-  }
+  // 6. Canlı Arama ve Öneri Sistemi (Tekil ve Klavyeyle Seçilebilir)
+  let activeSuggestionIndex = -1;
 
-  // 6. Canlı Arama ve Öneri Sistemi (Live Autocomplete)
   movieSearchBox.addEventListener("input", (e) => {
     const val = e.target.value.trim();
     clearTimeout(searchDebounceTimer);
+    activeSuggestionIndex = -1;
 
     if (val.length < 2) {
       liveSuggestions.classList.add("hidden");
@@ -159,7 +144,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 180);
   });
 
+  function updateActiveSuggestion(items) {
+    items.forEach((item, idx) => {
+      if (idx === activeSuggestionIndex) {
+        item.classList.add("active");
+        item.scrollIntoView({ block: "nearest" });
+      } else {
+        item.classList.remove("active");
+      }
+    });
+  }
+
   function renderLiveSuggestions(suggestions) {
+    activeSuggestionIndex = -1;
     if (!suggestions || suggestions.length === 0) {
       liveSuggestions.classList.add("hidden");
       liveSuggestions.innerHTML = "";
@@ -167,13 +164,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     liveSuggestions.innerHTML = "";
-    suggestions.forEach((item) => {
+    suggestions.forEach((item, idx) => {
       const div = document.createElement("div");
       div.className = "suggestion-item";
       div.innerHTML = `
         <span><strong>${item.title}</strong> (${item.year})</span>
         ${item.matched_alias ? `<span class="suggestion-alias">${item.matched_alias}</span>` : ""}
       `;
+      div.addEventListener("mouseenter", () => {
+        activeSuggestionIndex = idx;
+        const allItems = liveSuggestions.querySelectorAll(".suggestion-item");
+        updateActiveSuggestion(allItems);
+      });
       div.addEventListener("click", () => {
         movieSearchBox.value = item.title;
         liveSuggestions.classList.add("hidden");
@@ -226,6 +228,32 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   movieSearchBox.addEventListener("keydown", (e) => {
+    const items = liveSuggestions.querySelectorAll(".suggestion-item");
+    const isVisible = !liveSuggestions.classList.contains("hidden") && items.length > 0;
+
+    if (isVisible) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeSuggestionIndex = (activeSuggestionIndex + 1) % items.length;
+        updateActiveSuggestion(items);
+        return;
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeSuggestionIndex = (activeSuggestionIndex - 1 + items.length) % items.length;
+        updateActiveSuggestion(items);
+        return;
+      } else if (e.key === "Enter") {
+        if (activeSuggestionIndex >= 0 && activeSuggestionIndex < items.length) {
+          e.preventDefault();
+          items[activeSuggestionIndex].click();
+          return;
+        }
+      } else if (e.key === "Escape") {
+        liveSuggestions.classList.add("hidden");
+        return;
+      }
+    }
+
     if (e.key === "Enter") {
       e.preventDefault();
       liveSuggestions.classList.add("hidden");

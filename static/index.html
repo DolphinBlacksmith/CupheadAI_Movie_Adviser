@@ -33,11 +33,30 @@
       </div>
 
       <div class="header-content">
-        <!-- Orijinal Cuphead AI Maskot Logosu -->
+        <!-- Cuphead Maskot Logosu (Orijinal El Çizimi Rubber Hose SVG) -->
         <div class="cuphead-mascot-container">
-          <div class="mascot-frame">
-            <img src="/static/cuphead_mascot.jpg" alt="Cuphead AI Advisor" class="cuphead-mascot-img">
-          </div>
+          <svg class="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
+            <!-- Pipet -->
+            <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+            <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+            <!-- Kupa Gövdesi (Kafa) -->
+            <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+            <!-- Kupa Kulpu -->
+            <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+            <!-- Gözler (Pie Eyes) -->
+            <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+            <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+            <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+            <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+            <!-- Kırmızı Burun -->
+            <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+            <!-- Geniş Gülümseme -->
+            <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+            <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+            <!-- Yanak Gamzeleri -->
+            <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+            <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+          </svg>
           <div class="cuphead-speech">
             <span class="speech-sparkle">✦</span> "Sinema laboratuvarına hoş geldin!"
           </div>
@@ -112,8 +131,7 @@
               🎞️ SEVDİĞİN BİR REFERANS FİLMİ SEÇ (TÜRKÇE VEYA İNGİLİZCE YAZABİLİRSİN):
             </label>
             <div class="input-with-button live-search-container">
-              <input type="text" id="movie-search-box" list="movie-datalist" autocomplete="off" placeholder="Örnek: Örümcek Adam, Matrix, Inception, The Dark Knight, Yüzüklerin Efendisi...">
-              <datalist id="movie-datalist"></datalist>
+              <input type="text" id="movie-search-box" autocomplete="off" placeholder="Örnek: Örümcek Adam, Matrix, Inception, The Dark Knight, Yüzüklerin Efendisi...">
               <div id="live-suggestions" class="live-suggestions hidden"></div>
               <button id="btn-search-movie" class="retro-btn btn-big-search">
                 <span class="search-hand">👉</span> BENZERLERİNİ BUL!
@@ -184,9 +202,7 @@
         </div>
 
         <div id="empty-state" class="empty-state">
-          <div class="empty-cuphead-frame">
-            <img src="/static/cuphead_mascot.jpg" alt="Cuphead AI" class="empty-mascot-img">
-          </div>
+          <div class="empty-cuphead-icon">🎬</div>
           <p class="empty-msg">Yukarıdaki kutuya dilediğin gibi bir film atmosferi yaz veya popüler örneklerden birini seç!</p>
         </div>
       </section>

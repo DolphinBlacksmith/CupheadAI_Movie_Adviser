@@ -254,7 +254,9 @@ def remove_from_watchlist(movie_id: int):
 @app.get("/api/benchmark/summary")
 def get_benchmark_summary():
     """100 Senaryolu Doğruluk ve Benchmark Özetini döner."""
-    report_file = os.path.join(BASE_DIR, "BENCHMARK_REPORT.md")
+    report_file = os.path.join(BASE_DIR, "docs", "BENCHMARK_REPORT.md")
+    if not os.path.exists(report_file):
+        report_file = os.path.join(BASE_DIR, "BENCHMARK_REPORT.md")
     content = ""
     if os.path.exists(report_file):
         with open(report_file, "r", encoding="utf-8") as f:

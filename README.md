@@ -2,73 +2,129 @@
 
 > **Beykoz Üniversitesi Mühendislik ve Mimarlık Fakültesi** — *Yapay Zeka Teknolojileri Dönem Projesi*  
 > **Geliştiriciler:** Yunus Emre Demirci & Hasan Bilal Gedikli  
-> **Tasarım Konsepti:** 1930'lar Fleischer / Rubber Hose & Retro CRT / Archivo Black Estetiği
+> **Tasarım Konsepti:** 1930'lar Fleischer / Rubber Hose & Vintage CRT / Archivo Black Estetiği
 
 ---
 
 ## 🌟 Proje Hakkında
-**Cuphead Movie Adviser**, dijital yayın platformlarındaki "Seçim Fazlalığı (Choice Overload)" problemine çözüm sunmak amacıyla geliştirilmiş akıllı bir film öneri sistemidir. Kaggle TMDB 5000 veri seti üzerinde çalışan sistem; kullanıcıların seçtiği referans filmlere ya da doğal dilde yazdıkları tematik serbest metinlere dayanarak kosinüs benzerliği hesaplar ve milisaniyeler içinde en uygun film önerilerini listeler.
+**Cuphead Movie Adviser**, dijital sinema ve yayın platformlarındaki "Seçim Fazlalığı (Choice Overload)" ikilemini ortadan kaldırmak üzere geliştirilmiş yeni nesil, çift motorlu bir yapay zeka film tavsiye sistemidir. Kaggle TMDB 5000 film veri seti üzerinde eğitilen ve optimize edilen sistem; kullanıcıların seçtiği referans filmlere ya da doğal dilde özgürce ifade ettikleri tematik ifadelere göre milisaniyeler içinde kişiselleştirilmiş film önerileri üretir.
 
-Projeyi diğerlerinden ayıran en büyük özellik, klasik modern arayüzler yerine otantik bir **1930'lar Cuphead ve Arcade CRT TV** sanat tasarımıyla (koyu mürekkep sepia tonları, krem parşömen kartlar ve Archivo Black tipografisi) harmanlanmış olmasıdır.
+Arayüz, klasik modern şablonlar yerine **1930'lar Fleischer animasyon stüdyoları, Cuphead el çizimi rubber-hose estetiği, analog CRT tarama hatları ve tiyatro marquee ışıkları** ile benzersiz bir kullanıcı deneyimi sunar.
+
+---
+
+## 📁 Proje Dosya ve Dizin Yapısı
+
+Proje, modülerlik ve sürdürülebilirlik ilkelerine uygun olarak aşağıdaki gibi organize edilmiştir:
+
+```text
+CupheadAI/
+├── artifacts/                  # Eğitilmiş ve serileştirilmiş AI modelleri
+│   ├── movies_df.pkl           # 4,803 filmlik zenginleştirilmiş veri çerçevesi
+│   ├── nlp_tfidf_matrix.pkl    # Sparse TF-IDF özellik matrisi
+│   ├── nlp_vectorizer.pkl      # TF-IDF metin vektörleştiricisi
+│   ├── semantic_embeddings.npy # 384 boyutlu yoğun (dense) semantik vektörler
+│   └── similarity_float32.npy  # Optimize edilmiş kosinüs benzerlik matrisi
+├── data/                       # Ham Kaggle TMDB 5000 veri setleri
+│   ├── tmdb_5000_credits.csv   # Oyuncular ve teknik ekip verileri
+│   └── tmdb_5000_movies.csv    # Film meta verileri, özetler, bütçe ve türler
+├── docs/                       # Doğrulama raporları ve dokümantasyon
+│   └── BENCHMARK_REPORT.md     # 100 senaryolu yapay zeka benchmark raporu
+├── static/                     # 1930s Fleischer Vintage Web Arayüzü
+│   ├── app.js                  # Frontend iş mantığı, canlı arama ve klavye etkileşimi
+│   ├── index.html              # El çizimi SVG maskotlu ana web sayfası
+│   └── style.css               # Rubber-hose, CRT tarama ve bilet çekmecesi stilleri
+├── tests/                      # Birim, entegrasyon ve performans testleri
+│   ├── __init__.py
+│   ├── test_suite.py           # Kapsamlı birim ve uçtan uca API test paketi
+│   └── test_benchmark.py       # 100 senaryolu Hit@5, Hit@10 ve MRR benchmark motoru
+├── server.py                   # FastAPI REST API sunucusu ve statik dosya sağlayıcı
+├── semantic_recommender.py     # Çok dilli semantik transformer hibrit öneri motoru
+├── build_semantic_index.py     # Semantik embedding ve indeks üretim aracı
+├── recommender.py              # İçerik ve klasik NLP tabanlı TF-IDF motoru
+├── model.py                    # Benzerlik matrisleri ve model serileştirme modülü
+├── data_loader.py              # Önbellekleme ve TMDB afiş entegrasyonu
+├── preprocess.py               # Ham veri temizleme ve tag havuzu üretimi
+├── Cuphead_Movie_Adviser.py    # Streamlit klasik sunum arayüzü (v1)
+├── test_suite.py               # Kök dizin test çalıştırıcı (tests/ modülüne bağlı)
+├── test_benchmark.py           # Kök dizin benchmark çalıştırıcı
+├── watchlist.db                # Kalıcı SQLite sinema bileti veritabanı
+├── requirements.txt            # Python bağımlılıkları listesi
+└── README.md                   # Proje tanıtım ve kurulum dokümanı
+```
 
 ---
 
 ## 🚀 Öne Çıkan Özellikler ve Modüller
 
-1. **İçerik Tabanlı Filtreleme (Content-Based Filtering):** Film özetleri, türler, anahtar kelimeler, yönetmen ve başrol oyuncuları birleştirilerek çok boyutlu tag havuzları ve TF-IDF / Kosinüs Benzerliği matrisleri oluşturulur.
-2. **Doğal Dil ile Tematik Arama (NLP):** Kullanıcı film adı girmeksizin *"rainy night detective murder"* veya *"space travel psychological thriller"* gibi serbest metinler girerek konsept bazlı arama yapabilir.
-3. **Kalıcı İzleme Listesi (SQLite Altyapısı):** Geçici oturum state'lerinden bağımsız olarak, seçilen filmleri kalıcı olarak saklayan yerleşik **`watchlist.db` (SQLite)** veritabanı entegrasyonu.
-4. **Açıklanabilir Yapay Zeka (XAI) Rozetleri:** Önerilen filmlerin neden listelendiğini şeffaf bir şekilde gösteren benzerlik yüzdesi (%88) ve ortak öznitelik (Ortak Yönetmen/Tür) rozetleri.
-5. **Gelişmiş Çok Kriterli Filtreleme:** Sidebar üzerinden tür ("VEYA" mantığı), minimum TMDB oy puanı ve yayın yılı aralığı filtreleme imkanı.
-6. **1930s Cuphead & Archivo Black UI/UX:** Özel CSS entegrasyonu ile el yapımı çizgi film mürekkep hatları, parşömen kartlar ve retro buton animasyonları.
-
----
-
-## 🛠️ Modüler Proje Mimarisi
-
-Proje, PEP-8 standartlarına tam uyumlu ve temiz bir 5'li modül yapısıyla tasarlanmıştır:
-- `preprocess.py`: Veri ön işleme, eksik veri ayıklama ve tag birleştirme işlemleri.
-- `model.py`: Kosinüs benzerliği ve TF-IDF matrislerinin hesaplanması.
-- `data_loader.py`: Verilerin ve afişlerin önbelleğe alınması (`@st.cache_resource`).
-- `recommender.py`: İçerik ve NLP tabanlı öneri iş mantığı ve filtreler.
-- `Cuphead_Movie_Adviser.py`: Streamlit sunum arayüzü, SQLite veritabanı yönetimi ve CSS tasarımı.
+1. **Çift Motorlu Hibrit Yapay Zeka Mimarisi:**
+   - **Semantik Yoğun Vektörler (Sentence Transformers):** `paraphrase-multilingual-MiniLM-L12-v2` modeli ile Türkçe ve İngilizce serbest metinleri 384 boyutlu semantik uzayda anlar.
+   - **Seyrek TF-IDF & İçerik Tabanlı Benzerlik:** Film türleri, anahtar kelimeler, yönetmen ve oyuncu kadrosunu birleştirerek ince detayları yakalar.
+2. **Akıllı Canlı Arama (Smart Autocomplete):**
+   - Popüler filmlerin Türkçe takma adlarını ve eksik/hatalı yazımları (Örn: *"Örümcek Adam"* → *"Spider-Man"*, *"Yıldız Savaşları"* → *"Star Wars"*) anında çözer.
+   - Tekil ve klavyeyle (Yukarı/Aşağı oklar ve Enter) yönetilebilen temiz öneri kutusu.
+3. **1930s Fleischer Sanat Tasarımı:**
+   - Orijinal el çizimi SVG Cuphead maskotu ve dinamik retro konuşma balonu.
+   - Açılıp kapatılabilir CRT tarama çizgileri (`Scanlines`) ve 35mm film greni (`Film Grain`).
+   - Delikli sinema bileti çekmecesi (`Watchlist Drawer`) ile kalıcı bilet koleksiyonu.
+4. **Kalıcı SQLite İzleme Listesi (`watchlist.db`):**
+   - Kullanıcıların beğendikleri filmleri tek tıkla sinema bileti formatında kaydetmesini sağlar.
+5. **100 Senaryolu Doğrulama ve Benchmark Raporu:**
+   - 50 basit ve 50 kompleks doğal dil senaryosunda `%100 Hit@5` ve `%100 Hit@10` isabet oranı ile tescillenmiş performans.
 
 ---
 
 ## 📦 Kurulum ve Çalıştırma Rehberi
 
-Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
+Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyin:
 
-1. **Repoyu Klonlayın ve Dizinine Geçin:**
-   ```bash
-   git clone https://github.com/DolphinBlacksmith/cupheadAI_Movie_Adviser.git
-   cd cupheadAI_Movie_Adviser
-   ```
+### 1. Repoyu Klonlayın ve Dizinine Geçin
+```bash
+git clone https://github.com/DolphinBlacksmith/cupheadAI_Movie_Adviser.git
+cd cupheadAI_Movie_Adviser
+```
 
-2. **Sanal Ortamı Kurun ve Etkinleştirin (Önerilen):**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+### 2. Sanal Ortamı Kurun ve Etkinleştirin
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-3. **Gerekli Paketleri Yükleyin:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 3. Gerekli Bağımlılıkları Yükleyin
+```bash
+pip install -r requirements.txt
+```
 
-4. **Uygulamayı Başlatın:**
-   ```bash
-   streamlit run Cuphead_Movie_Adviser.py
-   ```
+### 4. Uygulamayı Başlatın (FastAPI + Vintage Web Arayüzü)
+```bash
+python3 server.py
+```
+> Uygulama varsayılan olarak **http://localhost:8000** adresinde çalışmaya başlar.
+
+*(Alternatif olarak klasik Streamlit arayüzünü çalıştırmak isterseniz:)*
+```bash
+streamlit run Cuphead_Movie_Adviser.py
+```
 
 ---
 
-## ⚙️ Gereksinimler ve Teknoloji Yığını
+## 🧪 Testler ve Benchmark
 
-- **Dil:** Python 3.10+
-- **Arayüz:** Streamlit Web Framework
-- **Veri Bilimi & NLP:** Scikit-Learn, Pandas, NumPy
-- **Veritabanı:** SQLite3
-- **Performans & İzleme:** Psutil (Anlık RAM Takibi), Time Perf Counter
-- **Görsel Tasarım:** Özel CSS (Archivo Black & Special Elite fontları)
+Sistemin doğruluğunu ve performansını sınamak için hazır test paketlerini çalıştırabilirsiniz:
 
+```bash
+# Kapsamlı Birim, Entegrasyon ve API Testleri
+python3 test_suite.py
+
+# 100 Senaryolu Başarım ve Gecikme Benchmark'ı
+python3 test_benchmark.py
+```
+
+---
+
+## ⚙️ Teknoloji Yığını
+
+- **Backend & API:** FastAPI, Uvicorn, SQLite3, Pydantic, Requests
+- **Makine Öğrenmesi & NLP:** Sentence-Transformers (`paraphrase-multilingual-MiniLM-L12-v2`), Scikit-Learn, PyTorch, Pandas, NumPy
+- **Frontend:** Vanilla HTML5 / ES6+ JavaScript, Özel Rubber-Hose CSS3 Animasyonları
+- **Tipografi:** Archivo Black, Plus Jakarta Sans, Special Elite, Courier Prime
