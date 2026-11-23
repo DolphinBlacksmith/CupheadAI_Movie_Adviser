@@ -34,31 +34,46 @@
       </div>
 
       <div class="header-content">
-        <!-- Cuphead Maskot Logosu (Orijinal El Çizimi Rubber Hose SVG - Tıklanınca Sayfayı CRT TV Efektiyle Yeniler) -->
+        <!-- Cuphead Maskot Logosu (Canlı Etkileşimli 1930s Rubber Hose SVG) -->
         <div class="cuphead-mascot-container" id="cuphead-mascot-btn" role="button" tabindex="0" title="🎬 Seansı ve ekranı sıfırlamak için tıkla!">
-          <svg class="cuphead-mascot-svg" id="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
-            <!-- Pipet -->
-            <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
-            <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
-            <!-- Kupa Gövdesi (Kafa) -->
-            <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
-            <!-- Kupa Kulpu -->
-            <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
-            <!-- Gözler (Pie Eyes) -->
-            <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
-            <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
-            <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
-            <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
-            <!-- Kırmızı Burun -->
-            <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
-            <!-- Geniş Gülümseme -->
-            <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
-            <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
-            <!-- Yanak Gamzeleri -->
-            <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
-            <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
-          </svg>
-          <div class="cuphead-speech" id="cuphead-speech-bubble">
+          <div class="mascot-avatar-wrap">
+            <svg class="cuphead-mascot-svg" id="cuphead-mascot-svg" viewBox="0 0 100 100" width="84" height="84">
+              <!-- Pipetten Çıkan Buhar / Müzik Notaları -->
+              <g class="mascot-steam-group" id="mascot-steam-group">
+                <text x="74" y="6" class="mascot-sparkle-note s1">✦</text>
+                <text x="82" y="14" class="mascot-sparkle-note s2">♪</text>
+              </g>
+              <!-- Pipet -->
+              <path class="mascot-straw" d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+              <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+              <!-- Kupa Gövdesi (Kafa) -->
+              <path class="mascot-head-cup" d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+              <!-- Kupa Kulpu -->
+              <path class="mascot-handle" d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+              <!-- Gözler (Pie Eyes - Otomatik ve Canlı Göz Kırpma) -->
+              <g class="mascot-pie-eyes" id="mascot-eyes">
+                <ellipse class="eye-base eye-left" cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+                <ellipse class="eye-base eye-right" cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+              </g>
+              <!-- Kırmızı Burun -->
+              <ellipse class="mascot-nose" cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+              <!-- Geniş Gülümseme / Ağız -->
+              <path class="mascot-mouth" id="mascot-mouth" d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+              <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+              <!-- Yanak Gamzeleri -->
+              <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+              <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+              <!-- 1930s Beyaz Çizgi Film Eldiveni -->
+              <g class="mascot-gloves">
+                <ellipse cx="26" cy="74" rx="7" ry="5" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+                <path d="M 24 72 L 24 76 M 26 71 L 26 76 M 28 72 L 28 76" stroke="#1c1514" stroke-width="1"/>
+              </g>
+            </svg>
+            <span class="mascot-mood-indicator" id="mascot-mood-indicator">✦</span>
+          </div>
+          <div class="cuphead-speech" id="cuphead-speech-bubble" title="Farklı bir tavsiye fısıldaması için tıkla!">
             <span class="speech-sparkle">✦</span> <span id="cuphead-speech-text">"Sinema laboratuvarına hoş geldin!"</span>
           </div>
         </div>
@@ -185,10 +200,34 @@
 
       </section>
 
-      <!-- Yükleniyor Göstergesi -->
+      <!-- Yükleniyor Göstergesi (Cuphead Film Makaraları Sahnesi) -->
       <div id="loading-spinner" class="loading-container hidden">
-        <div class="vintage-reel-spinner"></div>
+        <div class="loading-cuphead-anim">
+          <div class="vintage-reel-spinner left-reel"></div>
+          <div class="loading-mascot-box">
+            <svg class="loading-mascot-head" viewBox="0 0 100 100" width="76" height="76">
+              <!-- Pipet -->
+              <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+              <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+              <!-- Kupa Gövdesi -->
+              <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+              <!-- Kupa Kulpu -->
+              <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+              <!-- Dönen Arama Gözleri -->
+              <g class="loading-searching-eyes">
+                <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+                <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+              </g>
+              <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+              <path d="M 35 56 Q 50 68 65 56" fill="none" stroke="#1c1514" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="vintage-reel-spinner right-reel"></div>
+        </div>
         <div class="loading-text">✦ CUPHEAD FİLM ARŞİVİNİ TARIYOR... ✦</div>
+        <p class="loading-subtext">"4,803 film arasından en leziz kareleri eliyorum dostum!"</p>
       </div>
 
       <!-- Sonuçlar Bölümü -->
@@ -203,8 +242,63 @@
         </div>
 
         <div id="empty-state" class="empty-state">
-          <div class="empty-cuphead-icon">🎬</div>
-          <p class="empty-msg">Yukarıdaki kutuya dilediğin gibi bir film atmosferi yaz veya popüler örneklerden birini seç!</p>
+          <div class="empty-cuphead-stage">
+            <svg class="empty-stage-mascot-svg" viewBox="0 0 160 190" width="130" height="154">
+              <!-- Gölge -->
+              <ellipse cx="80" cy="180" rx="44" ry="7" fill="#c4b8a3" opacity="0.6"/>
+              <!-- Bacaklar (Rubber-Hose Yaylanması) -->
+              <path class="cuphead-leg leg-left" d="M 64 135 Q 56 155 60 172" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+              <path class="cuphead-leg leg-right" d="M 96 135 Q 104 155 100 172" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+              <!-- Sarı Çizgi Film Ayakkabıları -->
+              <ellipse cx="56" cy="174" rx="14" ry="7" fill="#d49b35" stroke="#1c1514" stroke-width="2.5"/>
+              <ellipse cx="104" cy="174" rx="14" ry="7" fill="#d49b35" stroke="#1c1514" stroke-width="2.5"/>
+              <!-- Kırmızı Şort ve 2 Beyaz Düğme -->
+              <path d="M 54 116 C 54 108, 106 108, 106 116 L 108 136 C 108 143, 80 144, 80 136 C 80 144, 52 143, 52 136 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="3"/>
+              <ellipse cx="68" cy="125" rx="3.5" ry="5" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+              <ellipse cx="92" cy="125" rx="3.5" ry="5" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+              <!-- Gövde -->
+              <path d="M 62 82 L 62 116 L 98 116 L 98 82 Z" fill="#1c1514"/>
+              <!-- Sol Kol (Belinde) -->
+              <path d="M 62 86 Q 40 98 50 114" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="50" cy="114" rx="6" ry="5" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+              <!-- Sağ Kol (Bilet Sallayan El) -->
+              <g class="mascot-waving-arm">
+                <path d="M 98 86 Q 124 90 120 74" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="120" cy="74" r="7" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+                <!-- Elde Tutulan Sinema Bileti -->
+                <g transform="translate(120, 58) rotate(18)">
+                  <rect x="0" y="0" width="24" height="14" rx="2" fill="#f7cb63" stroke="#1c1514" stroke-width="1.5"/>
+                  <text x="2.5" y="10" font-family="'Archivo Black', sans-serif" font-size="6" fill="#1c1514">TICKET</text>
+                </g>
+              </g>
+              <!-- Kupa / Kafa -->
+              <g class="mascot-full-head" transform="translate(30, 20)">
+                <!-- Pipet -->
+                <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+                <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+                <!-- Kupa Gövdesi -->
+                <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+                <!-- Kulp -->
+                <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+                <!-- Gözler (Pie Eyes) -->
+                <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+                <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+                <!-- Burun -->
+                <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+                <!-- Geniş Gülümseme -->
+                <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+                <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+                <!-- Yanak Gamzeleri -->
+                <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+                <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="empty-stage-title">✦ 1930s SİNEMA LABORATUVARINA HOŞ GELDİN! ✦</h3>
+          <p class="empty-msg">Aklındaki atmosferi, konsepti ya da sevdiğin bir oyuncuyu/yönetmeni yukarı yaz; Cuphead senin için en uygun filmleri çıkarsın!</p>
+          <div class="empty-stage-hint">💡 <em>Örnek İlhamlar: "ortaçağ büyücü", "Christopher Nolan zihin bükücü", "yağmurlu gece neo-noir dedektif"</em></div>
         </div>
       </section>
 

@@ -218,18 +218,67 @@ body {
   transform: translateY(-2px);
 }
 
+.mascot-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .cuphead-mascot-svg {
   filter: drop-shadow(3px 3px 0px var(--ink-black));
   transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: rubber-hose-idle 2.6s ease-in-out infinite;
+  transform-origin: center 80%;
 }
 
 .cuphead-mascot-container:hover .cuphead-mascot-svg {
   transform: rotate(-6deg) scale(1.1);
 }
 
+/* 1930s Steamboat Rubber-Hose Ritim Yaylanması */
+@keyframes rubber-hose-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  25% { transform: translateY(-4px) rotate(-2deg) scale(0.97, 1.03); }
+  50% { transform: translateY(0) rotate(0deg) scale(1.03, 0.97); }
+  75% { transform: translateY(-3px) rotate(2deg) scale(0.98, 1.02); }
+}
+
+/* Pie Eyes Otomatik Göz Kırpma */
+.mascot-pie-eyes {
+  transform-origin: 50% 40%;
+  animation: pie-eye-blink 4.2s infinite;
+}
+
+@keyframes pie-eye-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.08); }
+}
+
+/* Pipetten Yükselen Buhar / Müzik Notaları */
+.mascot-sparkle-note {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--cuphead-red);
+  opacity: 0;
+  animation: steam-bubble-float 2.8s infinite ease-out;
+}
+
+.mascot-sparkle-note.s2 {
+  animation-delay: 1.4s;
+  fill: var(--vintage-gold);
+}
+
+@keyframes steam-bubble-float {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  75% { transform: translateY(-16px) translateX(4px) scale(1.1); opacity: 0.8; }
+  100% { transform: translateY(-24px) translateX(8px) scale(0.4); opacity: 0; }
+}
+
 /* Tıklanınca kauçuk yaylanma (Rubber-Hose Squash & Stretch) */
 .cuphead-mascot-svg.squashing {
-  animation: cuphead-squash-bounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1);
+  animation: cuphead-squash-bounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
 }
 
 @keyframes cuphead-squash-bounce {
@@ -239,6 +288,64 @@ body {
   65% { transform: scale(1.12, 0.9) rotate(-5deg); }
   85% { transform: scale(0.96, 1.04) rotate(2deg); }
   100% { transform: scale(1, 1) rotate(0deg); }
+}
+
+/* Etkileşimli Maskot Durumları (Thinking, Searching, Celebrating) */
+.cuphead-mascot-container.state-thinking .cuphead-mascot-svg {
+  animation: mascot-think-bob 1.4s ease-in-out infinite;
+}
+
+@keyframes mascot-think-bob {
+  0%, 100% { transform: translateY(0) rotate(4deg) scale(0.98, 1.02); }
+  50% { transform: translateY(-3px) rotate(7deg) scale(1.02, 0.98); }
+}
+
+.cuphead-mascot-container.state-searching .cuphead-mascot-svg {
+  animation: mascot-search-shake 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes mascot-search-shake {
+  0% { transform: translateY(-4px) rotate(-6deg) scale(1.02); }
+  100% { transform: translateY(-1px) rotate(6deg) scale(0.98); }
+}
+
+.cuphead-mascot-container.state-celebrating .cuphead-mascot-svg {
+  animation: cuphead-squash-bounce 0.75s cubic-bezier(0.28, 0.84, 0.42, 1) 2;
+}
+
+/* Maskot Durum Rozeti (Minik Yıldız / Ampul / Bilet İkonu) */
+.mascot-mood-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 19px;
+  height: 19px;
+  background: var(--vintage-gold);
+  color: #fff;
+  border: 1.5px solid var(--ink-black);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 1px 1px 0 var(--ink-black);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+.cuphead-mascot-container.state-thinking .mascot-mood-indicator {
+  background: #3b74b2;
+}
+
+.cuphead-mascot-container.state-searching .mascot-mood-indicator {
+  background: var(--cuphead-red);
+  animation: spin-reel 0.8s linear infinite;
+}
+
+.cuphead-mascot-container.state-celebrating .mascot-mood-indicator {
+  background: #256b37;
+  transform: scale(1.25);
 }
 
 .cuphead-speech {
@@ -251,6 +358,14 @@ body {
   font-weight: bold;
   box-shadow: 3px 3px 0px var(--ink-black);
   white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+}
+
+.cuphead-speech:hover {
+  transform: scale(1.03);
+  background: #fffef5;
+  box-shadow: 4px 4px 0px var(--ink-black);
 }
 
 .speech-sparkle {
@@ -603,24 +718,57 @@ body {
   background: #fff;
 }
 
-/* Yükleniyor Spinner */
+/* Yükleniyor Spinner (Cuphead Film Makaraları Sahnesi) */
 .loading-container {
   text-align: center;
-  padding: 50px 20px;
+  padding: 40px 20px;
 }
 
 .loading-container.hidden {
   display: none;
 }
 
+.loading-cuphead-anim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.loading-mascot-box {
+  animation: loading-mascot-wobble 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes loading-mascot-wobble {
+  0% { transform: translateY(0) scale(1, 1); }
+  100% { transform: translateY(-8px) scale(0.96, 1.04); }
+}
+
+.loading-searching-eyes {
+  transform-origin: 50% 40%;
+  animation: eye-look-around 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes eye-look-around {
+  0% { transform: translateX(-4px); }
+  100% { transform: translateX(4px); }
+}
+
 .vintage-reel-spinner {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  border: 6px solid var(--ink-black);
-  border-top: 6px solid var(--cuphead-red);
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  border: 5px solid var(--ink-black);
+  border-top: 5px solid var(--cuphead-red);
+  border-bottom: 5px solid var(--vintage-gold);
   border-radius: 50%;
-  animation: spin-reel 0.8s linear infinite;
+  animation: spin-reel 0.85s linear infinite;
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+.vintage-reel-spinner.right-reel {
+  animation-direction: reverse;
 }
 
 @keyframes spin-reel {
@@ -630,8 +778,17 @@ body {
 
 .loading-text {
   font-family: var(--font-title);
-  font-size: 19px;
+  font-size: 20px;
   letter-spacing: 1px;
+  color: var(--cuphead-red);
+}
+
+.loading-subtext {
+  font-family: var(--font-retro);
+  font-size: 14px;
+  color: #554;
+  margin-top: 6px;
+  font-style: italic;
 }
 
 /* Sonuçlar Bölümü */
@@ -835,24 +992,66 @@ body {
   color: #fff;
 }
 
-/* Empty State */
+/* Empty State (Cuphead Karşılama Sahnesi) */
 .empty-state {
   text-align: center;
-  padding: 60px 24px;
+  padding: 50px 24px 40px;
   background: var(--paper-aged);
   border: 3px dashed var(--ink-black);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.03);
 }
 
-.empty-cuphead-icon {
-  font-size: 56px;
-  margin-bottom: 14px;
+.empty-cuphead-stage {
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.empty-stage-mascot-svg {
+  filter: drop-shadow(4px 4px 0px rgba(28,21,20,0.18));
+  animation: empty-cuphead-dance 2.2s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+@keyframes empty-cuphead-dance {
+  0% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(0deg) scale(0.97, 1.03); }
+  100% { transform: translateY(0) rotate(2deg); }
+}
+
+.mascot-waving-arm {
+  transform-origin: 98px 86px;
+  animation: ticket-arm-wave 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes ticket-arm-wave {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(14deg); }
+}
+
+.empty-stage-title {
+  font-family: var(--font-title);
+  font-size: 22px;
+  color: var(--cuphead-red);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
 }
 
 .empty-msg {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--ink-dark);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.empty-stage-hint {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #665;
+  font-style: normal;
 }
 
 /* Footer */

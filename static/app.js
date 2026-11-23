@@ -46,7 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Cuphead Maskot ve CRT TV Yenileme Elemanları
   const cupheadMascotBtn = document.getElementById("cuphead-mascot-btn");
   const cupheadMascotSvg = document.getElementById("cuphead-mascot-svg");
+  const cupheadSpeechBubble = document.getElementById("cuphead-speech-bubble");
   const cupheadSpeechText = document.getElementById("cuphead-speech-text");
+  const mascotMoodIndicator = document.getElementById("mascot-mood-indicator");
   const vintageScreenFrame = document.querySelector(".vintage-screen-frame");
   const crtRefreshFlash = document.getElementById("crt-refresh-flash");
 
@@ -55,6 +57,103 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeWatchlistIds = new Set();
   let searchDebounceTimer = null;
   let isRefreshingScreen = false;
+  let mascotMoodTimer = null;
+
+  // 1930s Karikatür Ses Efektleri (Web Audio API)
+  function playVintageAudio(type = "click") {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "click") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(480, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.05);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } else if (type === "fanfare") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(392, ctx.currentTime);
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime + 0.08);
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.04, ctx.currentTime);
+        gain.gain.setValueAtTime(0.09, ctx.currentTime + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } else if (type === "ticket") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(260, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.11);
+      }
+    } catch (e) {
+      // Audio fallback
+    }
+  }
+
+  // Maskot Canlı Ruh Hali ve Reaksiyon Yönetimi
+  function setMascotMood(mood, speechText = null, durationMs = 0) {
+    if (!cupheadMascotBtn) return;
+    clearTimeout(mascotMoodTimer);
+
+    cupheadMascotBtn.classList.remove("state-thinking", "state-searching", "state-celebrating");
+    if (mood && mood !== "idle") {
+      cupheadMascotBtn.classList.add(`state-${mood}`);
+    }
+
+    if (mascotMoodIndicator) {
+      if (mood === "thinking") mascotMoodIndicator.textContent = "💡";
+      else if (mood === "searching") mascotMoodIndicator.textContent = "⚙️";
+      else if (mood === "celebrating") mascotMoodIndicator.textContent = "⭐";
+      else mascotMoodIndicator.textContent = "✦";
+    }
+
+    if (speechText && cupheadSpeechText) {
+      cupheadSpeechText.textContent = speechText;
+    }
+
+    if (durationMs > 0) {
+      mascotMoodTimer = setTimeout(() => {
+        setMascotMood("idle");
+      }, durationMs);
+    }
+  }
+
+  // Konuşma Balonuna Tıklanınca Fısıldanan Sinema İpuçları
+  const cupheadTips = [
+    '"Biliyor muydun? Sadece tür değil, oyuncu ve yönetmen de yazabilirsin!"',
+    '"Canın neo-noir mi istiyor? \'yağmurlu gece dedektif cinayet\' yaz!"',
+    '"Kafama tıklarsan eski tüplü TV gibi ekranı sıfırlarım, şşşt!"',
+    '"Sağ üstteki CRT butonuna basarak retro tarama çizgilerini açıp kapatabilirsin!"',
+    '"\'Christopher Nolan zihin bükücü\' yazarsan akıl almaz filmler gelir!"',
+    '"Beğendiğin filmleri bilet olarak kaydedebilir, çekmeceden inceleyebilirsin!"',
+    '"Tarantino hayranı mısın? \'Quentin Tarantino intikam\' yazmayı dene!"',
+    '"Yapay zeka modellerimiz 4,803 filmi semantik vektörlerle anında tarar!"'
+  ];
+  let tipIndex = 0;
+  if (cupheadSpeechBubble) {
+    cupheadSpeechBubble.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playVintageAudio("click");
+      tipIndex = (tipIndex + 1) % cupheadTips.length;
+      setMascotMood("thinking", cupheadTips[tipIndex], 4500);
+      if (cupheadMascotSvg) {
+        cupheadMascotSvg.classList.add("squashing");
+        setTimeout(() => cupheadMascotSvg.classList.remove("squashing"), 500);
+      }
+    });
+  }
 
   // 0. Cuphead Maskotuna Tıklayınca CRT TV Yenilenme Efekti (Home Reset)
   function triggerCrtTvRefresh() {
@@ -192,12 +291,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ratingVal.textContent = parseFloat(e.target.value).toFixed(1);
   });
 
-  // 4. Hazır İlham Çipleri
+  // 4. Hazır İlham Çipleri ve Girdi Odaklanma Reaksiyonları
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       promptInput.value = chip.getAttribute("data-prompt");
+      playVintageAudio("click");
+      setMascotMood("celebrating", '"Nefis bir ilham! Hemen hazırlıyorum..."', 2500);
       btnSearchPrompt.click();
     });
+  });
+
+  promptInput.addEventListener("focus", () => {
+    setMascotMood("thinking", '"Hımm, zihnindeki o şahane atmosferi anlat bana!"');
+  });
+
+  movieSearchBox.addEventListener("focus", () => {
+    setMascotMood("thinking", '"Örnek: Inception, Matrix ya da Örümcek Adam yazabilirsin!"');
   });
 
   // 5. Başlangıç Verilerini Yükle (Genres, Titles, Watchlist)
@@ -378,6 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function executePromptSearch(prompt) {
     setLoading(true);
+    setMascotMood("searching", '"✦ 4,803 film arasından en leziz kareleri eliyorum dostum!"');
     resultsTitle.textContent = `✦ "${prompt.slice(0, 35)}..." İÇİN TAVSİYELER ✦`;
 
     const payload = {
@@ -401,6 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMovieCards(data.recommendations || []);
     } catch (err) {
       alert("Hata oluştu: " + err.message);
+      setMascotMood("thinking", '"Ah, bir pürüz çıktı! Tekrar deneyelim mi?"', 3000);
     } finally {
       setLoading(false);
     }
@@ -408,6 +519,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function executeReferenceMovieSearch(title) {
     setLoading(true);
+    setMascotMood("searching", `✦ "${title}" benzeri filmler için arşiv taranıyor!`);
     resultsTitle.textContent = `✦ "${title}" BENZERİ EN İYİ FİLMLER ✦`;
 
     const payload = {
@@ -436,6 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderMovieCards(recs);
     } catch (err) {
       alert("Hata oluştu: " + err.message);
+      setMascotMood("thinking", '"Ah, bir pürüz çıktı! Tekrar deneyelim mi?"', 3000);
     } finally {
       setLoading(false);
     }
@@ -456,13 +569,17 @@ document.addEventListener("DOMContentLoaded", () => {
     moviesGrid.innerHTML = "";
     if (!movies || movies.length === 0) {
       emptyState.style.display = "block";
-      emptyState.querySelector(".empty-msg").textContent = "Seçilen filtrelerle eşleşen film bulunamadı. Filtreleri gevşetmeyi deneyebilirsiniz!";
+      const emptyMsgEl = emptyState.querySelector(".empty-msg");
+      if (emptyMsgEl) emptyMsgEl.textContent = "Seçilen filtrelerle eşleşen film bulunamadı. Filtreleri biraz gevşetmeyi deneyebilirsin!";
       resultsCount.textContent = "0 Film";
+      setMascotMood("thinking", '"Kriterlere uygun film bulamadım, filtreleri biraz açalım mı?"', 4000);
       return;
     }
 
     emptyState.style.display = "none";
     resultsCount.textContent = `${movies.length} Film Bulundu`;
+    setMascotMood("celebrating", `✦ Tadaaa! İşte senin için çıkardığım ${movies.length} harika film!`, 5000);
+    playVintageAudio("fanfare");
 
     movies.forEach((movie) => {
       const card = document.createElement("div");
@@ -538,6 +655,8 @@ document.addEventListener("DOMContentLoaded", () => {
         btnEl.classList.remove("saved");
         btnEl.textContent = "🎟️ BİLET KES (LİSTEYE EKLE)";
         refreshWatchlistCount();
+        setMascotMood("thinking", `✦ "${movie.title}" listeden çıkarıldı, yenilerini buluruz!`, 3000);
+        playVintageAudio("click");
       } catch (err) {
         alert("Listeden çıkarılırken hata oluştu!");
       }
@@ -564,6 +683,8 @@ document.addEventListener("DOMContentLoaded", () => {
           btnEl.classList.add("saved");
           btnEl.textContent = "✓ BİLET ALINDI";
           refreshWatchlistCount();
+          setMascotMood("celebrating", `✦ Harika seçim! "${movie.title}" biletini hemen çekmeceye koydum!`, 3500);
+          playVintageAudio("ticket");
         }
       } catch (err) {
         alert("Listeye eklenirken hata oluştu!");
