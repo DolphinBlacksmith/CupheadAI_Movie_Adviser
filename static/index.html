@@ -17,6 +17,7 @@
   <!-- Retro CRT Scanlines & Film Grain Overlay (Açılıp Kapatılabilir) -->
   <div id="crt-overlay" class="crt-overlay"></div>
   <div id="film-grain" class="film-grain"></div>
+  <div id="crt-refresh-flash" class="crt-refresh-flash"></div>
 
   <!-- Sayfa Çerçevesi (1930s Rubber Hose Frame - Geniş ve Ferah) -->
   <div class="vintage-screen-frame">
@@ -33,9 +34,9 @@
       </div>
 
       <div class="header-content">
-        <!-- Cuphead Maskot Logosu (Orijinal El Çizimi Rubber Hose SVG) -->
-        <div class="cuphead-mascot-container">
-          <svg class="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
+        <!-- Cuphead Maskot Logosu (Orijinal El Çizimi Rubber Hose SVG - Tıklanınca Sayfayı CRT TV Efektiyle Yeniler) -->
+        <div class="cuphead-mascot-container" id="cuphead-mascot-btn" role="button" tabindex="0" title="🎬 Seansı ve ekranı sıfırlamak için tıkla!">
+          <svg class="cuphead-mascot-svg" id="cuphead-mascot-svg" viewBox="0 0 100 100" width="80" height="80">
             <!-- Pipet -->
             <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
             <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
@@ -57,8 +58,8 @@
             <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
             <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
           </svg>
-          <div class="cuphead-speech">
-            <span class="speech-sparkle">✦</span> "Sinema laboratuvarına hoş geldin!"
+          <div class="cuphead-speech" id="cuphead-speech-bubble">
+            <span class="speech-sparkle">✦</span> <span id="cuphead-speech-text">"Sinema laboratuvarına hoş geldin!"</span>
           </div>
         </div>
 

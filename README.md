@@ -99,7 +99,7 @@ pip install -r requirements.txt
 ```bash
 python3 server.py
 ```
-> Uygulama varsayılan olarak **http://localhost:8000** adresinde çalışmaya başlar.
+> Uygulama varsayılan olarak **http://localhost:8501** (veya **http://127.0.0.1:8501**) adresinde çalışmaya başlar.
 
 *(Alternatif olarak klasik Streamlit arayüzünü çalıştırmak isterseniz:)*
 ```bash

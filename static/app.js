@@ -43,10 +43,125 @@ document.addEventListener("DOMContentLoaded", () => {
   const benchmarkModal = document.getElementById("benchmark-modal");
   const benchmarkMarkdownBody = document.getElementById("benchmark-markdown-body");
 
+  // Cuphead Maskot ve CRT TV Yenileme Elemanları
+  const cupheadMascotBtn = document.getElementById("cuphead-mascot-btn");
+  const cupheadMascotSvg = document.getElementById("cuphead-mascot-svg");
+  const cupheadSpeechText = document.getElementById("cuphead-speech-text");
+  const vintageScreenFrame = document.querySelector(".vintage-screen-frame");
+  const crtRefreshFlash = document.getElementById("crt-refresh-flash");
+
   // State
   let currentTab = "prompt";
   let activeWatchlistIds = new Set();
   let searchDebounceTimer = null;
+  let isRefreshingScreen = false;
+
+  // 0. Cuphead Maskotuna Tıklayınca CRT TV Yenilenme Efekti (Home Reset)
+  function triggerCrtTvRefresh() {
+    if (isRefreshingScreen) return;
+    isRefreshingScreen = true;
+
+    // 1. Maskot Rubber-Hose sıkışıp zıplama animasyonu
+    if (cupheadMascotSvg) {
+      cupheadMascotSvg.classList.add("squashing");
+      setTimeout(() => cupheadMascotSvg.classList.remove("squashing"), 650);
+    }
+
+    // 2. Nostaljik CRT tüp deşarj / statik ses efekti (Web Audio API)
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(150, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      }
+    } catch (e) {
+      // Ses engeli olsa dahi görsel animasyon sorunsuz çalışır
+    }
+
+    // 3. Ekran CRT açılıp-kapanma ve fosfor parlaması
+    if (vintageScreenFrame) {
+      vintageScreenFrame.classList.add("crt-refreshing");
+    }
+    if (crtRefreshFlash) {
+      crtRefreshFlash.classList.remove("active");
+      void crtRefreshFlash.offsetWidth; // Reflow trigger
+      crtRefreshFlash.classList.add("active");
+    }
+
+    // 4. Ekranın tam kapandığı anda (340ms) sayfayı sıfırla (Home Reset)
+    setTimeout(() => {
+      // 1. Sekmeye dön
+      tabPromptBtn.click();
+
+      // Inputları temizle
+      promptInput.value = "";
+      movieSearchBox.value = "";
+      liveSuggestions.classList.add("hidden");
+      liveSuggestions.innerHTML = "";
+
+      // Filtreleri sıfırla
+      minRatingRange.value = "0";
+      ratingVal.textContent = "0.0";
+      minYearInput.value = "";
+      maxYearInput.value = "";
+      topNSelect.value = "9";
+      document.querySelectorAll('input[name="genre"]:checked').forEach(cb => cb.checked = false);
+
+      const filterDetails = document.querySelector(".filters-details");
+      if (filterDetails) filterDetails.open = false;
+
+      // Sonuçları temizle ve karşılama ekranını aç
+      moviesGrid.innerHTML = "";
+      resultsTitle.textContent = "✦ SİZE ÖZEL FİLM TAVSİYELERİ ✦";
+      resultsCount.textContent = "";
+      emptyState.classList.remove("hidden");
+      setLoading(false);
+
+      // Rastgele nostaljik 1930s Cuphead repliği
+      const speechPhrases = [
+        '"Hop! Bütün salon temizlendi, yeni seans başlıyor!"',
+        '"A swell new flick! Ne izlemek istersin bakalım?"',
+        '"Hokus pokus! Sinema laboratuvarı sıfırlandı!"',
+        '"Perde yeniden açılıyor, gözlerini ayırma!"',
+        '"Bütün makaralar başa sarıldı dostum!"',
+        '"Gıcır gıcır bir seans için hazırım!"'
+      ];
+      if (cupheadSpeechText) {
+        const pick = speechPhrases[Math.floor(Math.random() * speechPhrases.length)];
+        cupheadSpeechText.textContent = pick;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 340);
+
+    // 5. Animasyon bitişi (740ms)
+    setTimeout(() => {
+      if (vintageScreenFrame) {
+        vintageScreenFrame.classList.remove("crt-refreshing");
+      }
+      isRefreshingScreen = false;
+    }, 740);
+  }
+
+  if (cupheadMascotBtn) {
+    cupheadMascotBtn.addEventListener("click", triggerCrtTvRefresh);
+    cupheadMascotBtn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerCrtTvRefresh();
+      }
+    });
+  }
 
   // 1. Sekme Değişimi
   tabPromptBtn.addEventListener("click", () => {
