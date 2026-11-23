@@ -230,7 +230,8 @@ body {
 }
 
 .theater-eyes {
-  transform-origin: 50% 40%;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pie-eye-blink 3.8s infinite;
 }
 
@@ -481,7 +482,8 @@ body {
 
 /* Pie Eyes Otomatik Göz Kırpma */
 .mascot-pie-eyes {
-  transform-origin: 50% 40%;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: pie-eye-blink 4.2s infinite;
 }
 
