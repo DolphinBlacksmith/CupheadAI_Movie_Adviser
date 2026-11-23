@@ -245,6 +245,29 @@ body {
   100% { transform: translate(90px, 118px) rotate(2deg); }
 }
 
+/* 1930s Koltukta Sallanan Bacaklar (Foot Dangle Animation) */
+.theater-leg-left {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: cuphead-leg-swing-left 2.2s ease-in-out infinite alternate;
+}
+
+.theater-leg-right {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: cuphead-leg-swing-right 2.2s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cuphead-leg-swing-left {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes cuphead-leg-swing-right {
+  0% { transform: rotate(4deg); }
+  100% { transform: rotate(-5deg); }
+}
+
 /* İpli Perde Çekme Animasyonu */
 .theater-cord-group, .theater-pulling-arm {
   transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
