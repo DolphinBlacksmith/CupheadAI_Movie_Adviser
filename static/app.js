@@ -96,6 +96,21 @@ document.addEventListener("DOMContentLoaded", () => {
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
         osc.start();
         osc.stop(ctx.currentTime + 0.11);
+      } else if (type === "filmreel") {
+        // 1930s Film Projektörü Makara Tıkırtısı (Hızlı, narin çark sesleri)
+        for (let i = 0; i < 6; i++) {
+          const tickOsc = ctx.createOscillator();
+          const tickGain = ctx.createGain();
+          tickOsc.type = "square";
+          const t = ctx.currentTime + (i * 0.045);
+          tickOsc.frequency.setValueAtTime(280 - (i * 12), t);
+          tickGain.gain.setValueAtTime(0.03, t);
+          tickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+          tickOsc.connect(tickGain);
+          tickGain.connect(ctx.destination);
+          tickOsc.start(t);
+          tickOsc.stop(t + 0.035);
+        }
       }
     } catch (e) {
       // Audio fallback
@@ -580,10 +595,20 @@ document.addEventListener("DOMContentLoaded", () => {
     resultsCount.textContent = `${movies.length} Film Bulundu`;
     setMascotMood("celebrating", `✦ Tadaaa! İşte senin için çıkardığım ${movies.length} harika film!`, 5000);
     playVintageAudio("fanfare");
+    setTimeout(() => playVintageAudio("filmreel"), 250);
 
-    movies.forEach((movie) => {
+    // Film şeridine yumuşakça kaydır
+    const resultsSection = document.querySelector(".results-section");
+    if (resultsSection) {
+      setTimeout(() => {
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+
+    movies.forEach((movie, index) => {
       const card = document.createElement("div");
-      card.className = "movie-card";
+      card.className = "movie-card filmstrip-slide-in";
+      card.style.animationDelay = `${index * 80}ms`;
 
       const posterHtml = movie.poster_url
         ? `<img class="poster-img" src="${movie.poster_url}" alt="${movie.title}" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\\'poster-fallback\\'>🎬<br><strong>${movie.title}</strong></div>';">`
@@ -601,7 +626,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ${posterHtml}
           </div>
           <div class="card-meta">
-            <span class="match-ribbon">★ %${movie.similarity_percentage} UYUM</span>
+            <div class="card-meta-top-row">
+              <span class="match-ribbon">★ %${movie.similarity_percentage} UYUM</span>
+              <span class="filmstrip-frame-badge">🎞️ KARE #${String(index + 1).padStart(2, "0")}</span>
+            </div>
             <h3 class="card-title">${movie.title}</h3>
             <div class="card-info">
               📅 <strong>${movie.release_year}</strong> &nbsp;|&nbsp; ⭐ <strong>${movie.vote_average.toFixed(1)}/10</strong>
