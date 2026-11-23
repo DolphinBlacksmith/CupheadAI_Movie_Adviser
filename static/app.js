@@ -52,6 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const vintageScreenFrame = document.querySelector(".vintage-screen-frame");
   const crtRefreshFlash = document.getElementById("crt-refresh-flash");
 
+  // 1930s Tiyatro / Sinema Giriş Kapak Perdesi Elemanları
+  const cinemaCurtainOverlay = document.getElementById("cinema-curtain-overlay");
+  const btnEnterTheater = document.getElementById("btn-enter-theater");
+  const btnShowSplash = document.getElementById("btn-show-splash");
+  const theaterCordGroup = document.getElementById("theater-cord-group");
+
   // State
   let currentTab = "prompt";
   let activeWatchlistIds = new Set();
@@ -111,6 +117,15 @@ document.addEventListener("DOMContentLoaded", () => {
           tickOsc.start(t);
           tickOsc.stop(t + 0.035);
         }
+      } else if (type === "gong") {
+        // 1930s Tiyatro / Sinema Açılış Gong Sesi
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(164.8, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(110.0, ctx.currentTime + 1.2);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 1.35);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.4);
       }
     } catch (e) {
       // Audio fallback
@@ -826,4 +841,60 @@ document.addEventListener("DOMContentLoaded", () => {
   benchmarkModal.addEventListener("click", (e) => {
     if (e.target === benchmarkModal) benchmarkModal.classList.add("hidden");
   });
+
+  // 12. 1930s Tiyatro / Sinema Kapak Sayfası & İpli Perde Etkileşimi
+  let isCurtainAnimating = false;
+
+  function openTheaterCurtains() {
+    if (!cinemaCurtainOverlay || isCurtainAnimating) return;
+    isCurtainAnimating = true;
+
+    // 1. Cuphead ipe asılır ve gong sesi yankılanır
+    playVintageAudio("click");
+    playVintageAudio("gong");
+    cinemaCurtainOverlay.classList.add("cord-pulled");
+
+    // 2. Kısa bir yaylanma sonrasında ağır kadife perdeler iki yana açılır
+    setTimeout(() => {
+      cinemaCurtainOverlay.classList.add("opening");
+      playVintageAudio("filmreel");
+    }, 280);
+
+    // 3. Perdeler tamamen açıldığında katman arka plana alınır ve Cuphead coşkuyla karşılar
+    setTimeout(() => {
+      cinemaCurtainOverlay.classList.remove("opening", "cord-pulled");
+      cinemaCurtainOverlay.classList.add("opened");
+      isCurtainAnimating = false;
+
+      // Maskot kutlama reaksiyonu ve fanfar
+      playVintageAudio("fanfare");
+      setMascotMood("celebrating", '"✦ Hoş geldin! Salon kapıları açıldı, perde senin için kalktı!"', 6000);
+    }, 1380);
+  }
+
+  function closeTheaterCurtains() {
+    if (!cinemaCurtainOverlay || isCurtainAnimating) return;
+    isCurtainAnimating = true;
+
+    playVintageAudio("click");
+    cinemaCurtainOverlay.classList.remove("opened");
+    // Perdeler yumuşakça merkeze kapanır
+    setTimeout(() => {
+      isCurtainAnimating = false;
+      playVintageAudio("gong");
+      setMascotMood("thinking", '"✦ Kapak sayfasına döndün! İpi çekerek dilediğin an ana salona geçebilirsin."', 4500);
+    }, 850);
+  }
+
+  if (btnEnterTheater) {
+    btnEnterTheater.addEventListener("click", openTheaterCurtains);
+  }
+
+  if (theaterCordGroup) {
+    theaterCordGroup.addEventListener("click", openTheaterCurtains);
+  }
+
+  if (btnShowSplash) {
+    btnShowSplash.addEventListener("click", closeTheaterCurtains);
+  }
 });

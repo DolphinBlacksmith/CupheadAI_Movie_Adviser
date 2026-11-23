@@ -89,6 +89,241 @@ body {
   100% { opacity: 0; }
 }
 
+/* ==========================================================================
+   1930s GRAND CINEMA KAPAK SAYFASI (THEATER CURTAINS & SPLASH STAGE)
+   ========================================================================== */
+.cinema-curtain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99990;
+  background: #140d0c;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* İki Yana Açılan Ağır Kırmızı Kadife Perdeler */
+.theater-curtain {
+  position: absolute;
+  top: 0;
+  width: 50vw;
+  height: 100vh;
+  z-index: 2;
+  background: repeating-linear-gradient(90deg, #5c1010 0px, #8c1c1c 22px, #b82e2e 45px, #d44242 55px, #8c1c1c 80px, #420808 105px, #5c1010 120px);
+  box-shadow: inset 0 0 70px rgba(0,0,0,0.85);
+  transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.theater-curtain.curtain-left {
+  left: 0;
+  border-right: 4px solid var(--ink-black);
+  transform-origin: left center;
+}
+
+.theater-curtain.curtain-right {
+  right: 0;
+  border-left: 4px solid var(--ink-black);
+  transform-origin: right center;
+}
+
+/* Üst Perde Saçağı (Valance / Pelmet) */
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 60px;
+  background: repeating-linear-gradient(90deg, #7a1616 0px, #a32222 30px, #c73636 50px, #7a1616 80px);
+  border-bottom: 4px solid var(--ink-black);
+  z-index: 5;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1) 0.3s;
+}
+
+.valance-fringe {
+  font-family: var(--font-retro);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vintage-gold);
+  letter-spacing: 4px;
+  text-shadow: 1px 1px 0 var(--ink-black);
+}
+
+/* Kapak Sahnesi İçeriği */
+.splash-stage-content {
+  position: relative;
+  z-index: 10;
+  max-width: 820px;
+  width: 90%;
+  background: var(--paper-cream);
+  border: 5px solid var(--ink-black);
+  border-radius: 16px;
+  box-shadow: var(--shadow-comic-lg), 0 0 50px rgba(0,0,0,0.75);
+  padding: 28px 36px;
+  text-align: center;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  background-image: 
+    radial-gradient(var(--paper-aged) 12%, transparent 13%),
+    radial-gradient(var(--paper-aged) 12%, transparent 13%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+.splash-marquee {
+  border: var(--border-thick);
+  border-radius: 10px;
+  background: var(--paper-aged);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-comic);
+}
+
+.splash-bulb-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 8px;
+}
+
+.splash-main-title {
+  font-family: var(--font-title);
+  font-size: 34px;
+  color: var(--cuphead-red);
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 var(--ink-black), -1px -1px 0 #fff;
+  line-height: 1.15;
+}
+
+.splash-sub-title {
+  font-family: var(--font-retro);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-black);
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+.splash-illustration-area {
+  margin: 12px auto 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.cuphead-theater-svg {
+  filter: drop-shadow(4px 4px 0 rgba(28,21,20,0.25));
+  animation: theater-cuphead-sway 3s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+@keyframes theater-cuphead-sway {
+  0% { transform: rotate(-1deg); }
+  100% { transform: rotate(1deg); }
+}
+
+.theater-eyes {
+  transform-origin: 50% 40%;
+  animation: pie-eye-blink 3.8s infinite;
+}
+
+.theater-popcorn-box {
+  animation: popcorn-slight-bob 2.4s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+@keyframes popcorn-slight-bob {
+  0% { transform: translate(90px, 118px) rotate(-2deg); }
+  100% { transform: translate(90px, 118px) rotate(2deg); }
+}
+
+/* İpli Perde Çekme Animasyonu */
+.theater-cord-group, .theater-pulling-arm {
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cinema-curtain-overlay.cord-pulled #theater-cord-group,
+.cinema-curtain-overlay.cord-pulled #theater-pulling-arm {
+  transform: translateY(22px);
+}
+
+/* Giriş Butonu */
+.btn-enter-cinema {
+  font-size: 18px;
+  padding: 16px 36px;
+  background: var(--cuphead-red);
+  color: #fff;
+  border: 3.5px solid var(--ink-black);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ink-black);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.18s ease;
+  user-select: none;
+  animation: enter-btn-pulse 2s infinite alternate;
+}
+
+.btn-enter-cinema:hover {
+  background: var(--vintage-gold);
+  color: var(--ink-black);
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 6px 6px 0 var(--ink-black);
+}
+
+@keyframes enter-btn-pulse {
+  0% { box-shadow: 4px 4px 0 var(--ink-black); }
+  100% { box-shadow: 4px 4px 15px rgba(247, 203, 99, 0.8), 4px 4px 0 var(--ink-black); }
+}
+
+.splash-note {
+  font-size: 13.5px;
+  color: #554;
+  margin-top: 12px;
+}
+
+/* Perde Açılma & Kapanma Geçiş Sınıfları */
+.cinema-curtain-overlay.opening .theater-curtain.curtain-left {
+  transform: translateX(-100%) scaleX(0.2);
+}
+
+.cinema-curtain-overlay.opening .theater-curtain.curtain-right {
+  transform: translateX(100%) scaleX(0.2);
+}
+
+.cinema-curtain-overlay.opening .splash-stage-content {
+  opacity: 0;
+  transform: scale(0.9) translateY(40px);
+}
+
+.cinema-curtain-overlay.opening .curtain-valance {
+  transform: translateY(-100%);
+}
+
+.cinema-curtain-overlay.opened {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Salon Girişi Butonu (Header) */
+.btn-splash-trigger {
+  background: #fff;
+  color: var(--cuphead-red);
+  border-color: var(--cuphead-red);
+}
+
+.btn-splash-trigger:hover {
+  background: var(--cuphead-red);
+  color: #fff;
+}
+
 /* Ana Sayfa Çerçevesi (Geniş, Ferah Canvas) */
 .vintage-screen-frame {
   max-width: 1420px;

@@ -14,6 +14,156 @@
 </head>
 <body>
 
+  <!-- 1930s Grand Cinema Kapak Sayfası (Theater Curtain & Welcome Stage) -->
+  <div id="cinema-curtain-overlay" class="cinema-curtain-overlay">
+    
+    <!-- İki Yana Açılan Ağır Kırmızı Kadife Perdeler -->
+    <div class="theater-curtain curtain-left"></div>
+    <div class="theater-curtain curtain-right"></div>
+    
+    <!-- Üst Perde Saçağı (Valance / Pelmet) -->
+    <div class="curtain-valance">
+      <div class="valance-fringe">✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+    </div>
+
+    <!-- Kapak Sahnesi İçeriği (Cuphead Mısır Yiyerek Film İzliyor) -->
+    <div class="splash-stage-content" id="splash-stage-content">
+      
+      <!-- Vintage Marquee Işıklı Tabela -->
+      <div class="splash-marquee">
+        <div class="splash-bulb-row">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <h1 class="splash-main-title">🎬 CUPHEAD CINEMA THEATER 🎬</h1>
+        <p class="splash-sub-title">✦ 1930s VINTAGE FLEISCHER & RUBBER-HOSE AI CINEMA LABORATORY ✦</p>
+      </div>
+
+      <!-- Sahne Görseli: Cuphead Sinema Koltuğunda Mısır Yiyor & İpli Perdeyi Tutuyor -->
+      <div class="splash-illustration-area">
+        <svg class="cuphead-theater-svg" viewBox="0 0 320 220" width="310" height="213">
+          <!-- Projektör Işık Huzmesi Arka Planı -->
+          <polygon points="40,0 280,0 320,220 0,220" fill="url(#beam-gradient)" opacity="0.38"/>
+          
+          <defs>
+            <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fffef5" stop-opacity="0.85"/>
+              <stop offset="65%" stop-color="#f7cb63" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#f7cb63" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="velvet-chair" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b82e2e"/>
+              <stop offset="60%" stop-color="#801b1b"/>
+              <stop offset="100%" stop-color="#540f0f"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Sinema Koltuğu Arkalığı -->
+          <rect x="80" y="72" width="130" height="98" rx="18" fill="url(#velvet-chair)" stroke="#1c1514" stroke-width="4"/>
+          <!-- Koltuk Dikiş Hatları (Vintage Tufting) -->
+          <line x1="112" y1="78" x2="112" y2="168" stroke="#4a0d0d" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <line x1="145" y1="78" x2="145" y2="168" stroke="#4a0d0d" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <line x1="178" y1="78" x2="178" y2="168" stroke="#4a0d0d" stroke-width="2.5" stroke-dasharray="4,3"/>
+          
+          <!-- Koltuk Minderi (Oturak) -->
+          <rect x="70" y="152" width="150" height="38" rx="12" fill="url(#velvet-chair)" stroke="#1c1514" stroke-width="4"/>
+          <!-- Koltuk Kollukları -->
+          <rect x="56" y="125" width="22" height="50" rx="8" fill="#540f0f" stroke="#1c1514" stroke-width="3"/>
+          <rect x="212" y="125" width="22" height="50" rx="8" fill="#540f0f" stroke="#1c1514" stroke-width="3"/>
+          <rect x="52" y="120" width="30" height="14" rx="6" fill="#d49b35" stroke="#1c1514" stroke-width="2.5"/>
+          <rect x="208" y="120" width="30" height="14" rx="6" fill="#d49b35" stroke="#1c1514" stroke-width="2.5"/>
+
+          <!-- Koltuk Ayakları -->
+          <rect x="86" y="188" width="12" height="20" rx="3" fill="#1c1514"/>
+          <rect x="192" y="188" width="12" height="20" rx="3" fill="#1c1514"/>
+
+          <!-- İpli Perde Kordonu (Tassel Cord - Sağda Sallanıyor) -->
+          <g class="theater-cord-group" id="theater-cord-group">
+            <line id="cord-line" x1="250" y1="0" x2="250" y2="120" stroke="#f7cb63" stroke-width="3.5" stroke-dasharray="6,3"/>
+            <circle id="cord-ball" cx="250" cy="120" r="7.5" fill="#d49b35" stroke="#1c1514" stroke-width="2"/>
+            <!-- Püskül (Tassel) -->
+            <polygon id="cord-tassel" points="244,127 256,127 254,148 246,148" fill="#f7cb63" stroke="#1c1514" stroke-width="1.5"/>
+          </g>
+
+          <!-- Cuphead Oturuyor (Vücut + Kafa) -->
+          <g class="theater-cuphead-body">
+            <!-- Gövde -->
+            <rect x="126" y="96" width="38" height="42" rx="6" fill="#1c1514"/>
+            <!-- Kırmızı Şort ve Düğmeler -->
+            <path d="M 120 128 C 120 122, 170 122, 170 128 L 172 148 C 172 153, 145 154, 145 148 C 145 154, 118 153, 118 148 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+            <ellipse cx="132" cy="136" rx="2.5" ry="4" fill="#fffef5" stroke="#1c1514" stroke-width="1"/>
+            <ellipse cx="158" cy="136" rx="2.5" ry="4" fill="#fffef5" stroke="#1c1514" stroke-width="1"/>
+
+            <!-- Sağ Kol (İpi Tutmaya Uzanıyor) -->
+            <path class="theater-pulling-arm" id="theater-pulling-arm" d="M 160 106 Q 212 108 248 120" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+            <circle id="theater-pulling-hand" cx="248" cy="120" r="6.5" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+
+            <!-- Sol Kol (Mısır Kutusunu Tutuyor) -->
+            <path d="M 128 108 Q 102 120 110 138" fill="none" stroke="#1c1514" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="110" cy="138" r="6" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+
+            <!-- Patlamış Mısır Kutusu (POPCORN) -->
+            <g class="theater-popcorn-box" transform="translate(90, 118)">
+              <!-- Mısır Kutusu Gövdesi -->
+              <polygon points="0,15 28,15 24,42 4,42" fill="#fffef5" stroke="#1c1514" stroke-width="2"/>
+              <!-- Kırmızı Çizgiler -->
+              <polygon points="6,15 11,15 9,42 5,42" fill="#b82e2e"/>
+              <polygon points="17,15 22,15 19,42 15,42" fill="#b82e2e"/>
+              <!-- "CORN" Yazısı -->
+              <text x="3.5" y="32" font-family="'Archivo Black', sans-serif" font-size="5" fill="#1c1514">POPCORN</text>
+              <!-- Taşmış Patlamış Mısırlar -->
+              <circle cx="6" cy="13" r="4.5" fill="#f7cb63" stroke="#1c1514" stroke-width="1.2"/>
+              <circle cx="13" cy="10" r="5" fill="#fffef5" stroke="#1c1514" stroke-width="1.2"/>
+              <circle cx="20" cy="12" r="4.8" fill="#f7cb63" stroke="#1c1514" stroke-width="1.2"/>
+              <circle cx="10" cy="7" r="4" fill="#fffef5" stroke="#1c1514" stroke-width="1"/>
+              <circle cx="16" cy="6" r="4.2" fill="#f7cb63" stroke="#1c1514" stroke-width="1"/>
+            </g>
+
+            <!-- Kafa / Kupa (Sinema Ekranına Dikkatle Bakıyor) -->
+            <g class="theater-cuphead-head" transform="translate(95, 42)">
+              <!-- Pipet -->
+              <path d="M 60 10 L 68 2 L 78 8 L 70 18 Z" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+              <path d="M 64 6 L 68 9" stroke="#fff" stroke-width="2"/>
+              <!-- Kupa Gövdesi -->
+              <path d="M 25 22 C 25 15, 75 15, 75 22 L 72 65 C 70 78, 30 78, 28 65 Z" fill="#fffef5" stroke="#1c1514" stroke-width="3"/>
+              <!-- Kulp -->
+              <path d="M 73 30 C 90 32, 90 55, 71 58" fill="none" stroke="#1c1514" stroke-width="4"/>
+              <!-- Pie Eyes (Projektör Işığında Parlayan Heyecanlı Gözler) -->
+              <g class="theater-eyes">
+                <ellipse cx="42" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="42,32 49,40 44,45" fill="#fffef5"/>
+                <ellipse cx="58" cy="40" rx="7" ry="11" fill="#1c1514"/>
+                <polygon points="58,32 65,40 60,45" fill="#fffef5"/>
+              </g>
+              <!-- Burun -->
+              <ellipse cx="50" cy="48" rx="5" ry="4" fill="#b82e2e" stroke="#1c1514" stroke-width="2"/>
+              <!-- Mutlu Gülümseme -->
+              <path d="M 33 54 Q 50 72 67 54" fill="#b82e2e" stroke="#1c1514" stroke-width="2.5"/>
+              <path d="M 37 55 Q 50 64 63 55 Z" fill="#fffef5" stroke="#1c1514" stroke-width="1.5"/>
+              <!-- Yanaklar -->
+              <path d="M 30 52 Q 28 55 31 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+              <path d="M 70 52 Q 72 55 69 58" fill="none" stroke="#1c1514" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Giriş Buton Grubu -->
+      <div class="splash-action-block">
+        <button id="btn-enter-theater" class="retro-btn btn-enter-cinema">
+          <span class="btn-ticket-icon">🎟️</span> SİNEMA SALONUNA GİR (PERDEYİ AÇ) <span class="curtain-hand">👉</span>
+        </button>
+        <p class="splash-note">💡 <em>Tıkla, Cuphead ipli perdeyi çekip sinema salonunu açsın!</em></p>
+      </div>
+
+    </div>
+
+  </div>
+
   <!-- Retro CRT Scanlines & Film Grain Overlay (Açılıp Kapatılabilir) -->
   <div id="crt-overlay" class="crt-overlay"></div>
   <div id="film-grain" class="film-grain"></div>
@@ -85,6 +235,9 @@
 
         <!-- Üst Sağ Hızlı Butonlar -->
         <div class="header-actions">
+          <button id="btn-show-splash" class="retro-btn btn-splash-trigger" title="Kapak Sayfasına ve Sinema Girişine Dön">
+            🎪 SALON GİRİŞİ
+          </button>
           <button id="btn-open-watchlist" class="retro-btn btn-ticket">
             <span class="ticket-icon">🎟️</span> BİLETLERİM (<span id="watchlist-count">0</span>)
           </button>
