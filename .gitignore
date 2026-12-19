@@ -181,3 +181,6 @@ cython_debug/
 .cursorindexingignore
 .vs/
 .venv/
+
+# Large promotional video production assets
+video/

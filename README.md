@@ -9,7 +9,7 @@
 ## 🌟 Proje Hakkında
 **Cuphead Movie Adviser**, dijital sinema ve yayın platformlarındaki "Seçim Fazlalığı (Choice Overload)" ikilemini ortadan kaldırmak üzere geliştirilmiş yeni nesil, çift motorlu bir yapay zeka film tavsiye sistemidir. Kaggle TMDB 5000 film veri seti üzerinde eğitilen ve optimize edilen sistem; kullanıcıların seçtiği referans filmlere ya da doğal dilde özgürce ifade ettikleri tematik ifadelere göre milisaniyeler içinde kişiselleştirilmiş film önerileri üretir.
 
-Arayüz, klasik modern şablonlar yerine **1930'lar Fleischer animasyon stüdyoları, Cuphead el çizimi rubber-hose estetiği, analog CRT tarama hatları ve tiyatro marquee ışıkları** ile benzersiz bir kullanıcı deneyimi sunar.
+Arayüz, klasik modern şablonlar yerine **1930'lar Fleischer animasyon stüdyoları, Cuphead el çizimi rubber-hose estetiği, analog CRT tarama hatları, sinema perdesi açılışı ve tiyatro marquee ışıkları** ile benzersiz bir kullanıcı deneyimi sunar. Uygulama hem tarayıcıdan web uygulaması olarak hem de **yerel Linux Masaüstü Uygulaması (Desktop App)** şeklinde çalıştırılabilir.
 
 ---
 
@@ -28,6 +28,12 @@ CupheadAI/
 ├── data/                       # Ham Kaggle TMDB 5000 veri setleri
 │   ├── tmdb_5000_credits.csv   # Oyuncular ve teknik ekip verileri
 │   └── tmdb_5000_movies.csv    # Film meta verileri, özetler, bütçe ve türler
+├── desktop/                    # Linux Masaüstü Uygulaması paketleme dosyaları
+│   ├── icon.png                # Özel 1930s CupheadAI masaüstü uygulama ikonu
+│   ├── splash.html             # Marquee ışıklı 1930s açılış (splash) ekranı arayüzü
+│   ├── splash_window.py        # GTK3 + WebKit2 çerçevesiz açılış penceresi
+│   ├── launch_cuphead.sh       # Otomatik sunucu/Chrome App başlatıcı ve RAM temizleyici
+│   └── install_desktop_app.sh  # Tek komutluk masaüstü & uygulama menüsü kurulum betiği
 ├── docs/                       # Doğrulama raporları ve dokümantasyon
 │   └── BENCHMARK_REPORT.md     # 100 senaryolu yapay zeka benchmark raporu
 ├── static/                     # 1930s Fleischer Vintage Web Arayüzü
@@ -63,14 +69,19 @@ CupheadAI/
 2. **Akıllı Canlı Arama (Smart Autocomplete):**
    - Popüler filmlerin Türkçe takma adlarını ve eksik/hatalı yazımları (Örn: *"Örümcek Adam"* → *"Spider-Man"*, *"Yıldız Savaşları"* → *"Star Wars"*) anında çözer.
    - Tekil ve klavyeyle (Yukarı/Aşağı oklar ve Enter) yönetilebilen temiz öneri kutusu.
-3. **1930s Fleischer Sanat Tasarımı:**
-   - Orijinal el çizimi SVG Cuphead maskotu ve dinamik retro konuşma balonu.
-   - Açılıp kapatılabilir CRT tarama çizgileri (`Scanlines`) ve 35mm film greni (`Film Grain`).
-   - Delikli sinema bileti çekmecesi (`Watchlist Drawer`) ile kalıcı bilet koleksiyonu.
+3. **1930s Fleischer Sanat Tasarımı & Animasyonlar:**
+   - Kırmızı kadife sinema perdesi açılış sahnesi ve altın kordon çekme etkileşimi.
+   - Orijinal el çizimi SVG Cuphead maskotu (koltukta sallanan bacaklar, göz kırpma, rubber-hose tıklama zıplaması ve dinamik retro konuşma balonu).
+   - Açılıp kapatılabilir CRT tarama çizgileri (`Scanlines`), 35mm film şeridi kart animasyonları ve delikli sinema bileti çekmecesi (`Watchlist Drawer`).
 4. **Kalıcı SQLite İzleme Listesi (`watchlist.db`):**
    - Kullanıcıların beğendikleri filmleri tek tıkla sinema bileti formatında kaydetmesini sağlar.
 5. **100 Senaryolu Doğrulama ve Benchmark Raporu:**
-   - 50 basit ve 50 kompleks doğal dil senaryosunda `%100 Hit@5` ve `%100 Hit@10` isabet oranı ile tescillenmiş performans.
+   - 50 basit ve 50 kompleks doğal dil senaryosunda `%100 Hit@5`, `%100 Hit@10` ve `0.963 MRR` isabet oranı ile tescillenmiş performans.
+6. **Linux Masaüstü Uygulaması (Tek Tıkla Desktop App Modu):**
+   - GTK3 + WebKit2 tabanlı çerçevesiz, 1930'lar marquee ışıklı açılış ekranı (`splash_window.py` + `splash.html`).
+   - Hugging Face yerel önbellek algılaması (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`) ile ağ beklemeksizin ~8-9 saniyede çevrimdışı başlatma.
+   - Adres çubuksuz izole Chrome App penceresi (`1360x860`) ve pencere kapatıldığında arka plandaki ~1.3 GB RAM kullanan sunucuyu otomatik durduran temizlik mekanizması (`trap cleanup`).
+   - Masaüstü ve uygulama menüsü kısayolunda sağ tık hızlı aksiyonları (*Varsayılan Tarayıcıda Aç*, *Arka Plan Sunucusunu Durdur*).
 
 ---
 
@@ -103,7 +114,22 @@ python3 server.py
 
 *(Alternatif olarak klasik Streamlit arayüzünü çalıştırmak isterseniz:)*
 ```bash
-streamlit run Cuphead_Movie_Adviser.py
+streamlit run Cuphead_Movie_Adviser.py --server.port 8502
+```
+
+### 5. Linux Masaüstü Uygulaması Olarak Kurulum (Önerilen)
+Uygulamayı uygulama menüsüne ve masaüstüne tek tıkla açılan yerel bir masaüstü uygulaması olarak kurmak için:
+
+```bash
+chmod +x desktop/install_desktop_app.sh desktop/launch_cuphead.sh
+./desktop/install_desktop_app.sh
+```
+
+Doğrudan terminalden başlatıcı seçenekleriyle de çalıştırabilirsiniz:
+```bash
+./desktop/launch_cuphead.sh --app       # Çerçevesiz splash + Chrome App penceresi (varsayılan)
+./desktop/launch_cuphead.sh --browser   # Sunucuyu başlatıp varsayılan tarayıcıda açar
+./desktop/launch_cuphead.sh --stop      # Arka plandaki sunucuyu temiz biçimde durdurur
 ```
 
 ---
@@ -127,4 +153,5 @@ python3 test_benchmark.py
 - **Backend & API:** FastAPI, Uvicorn, SQLite3, Pydantic, Requests
 - **Makine Öğrenmesi & NLP:** Sentence-Transformers (`paraphrase-multilingual-MiniLM-L12-v2`), Scikit-Learn, PyTorch, Pandas, NumPy
 - **Frontend:** Vanilla HTML5 / ES6+ JavaScript, Özel Rubber-Hose CSS3 Animasyonları
+- **Masaüstü Paketleme (Linux):** Bash Launcher, GTK3 + WebKit2 Splash Window, Chrome/Chromium App Mode, XDG Desktop Entry
 - **Tipografi:** Archivo Black, Plus Jakarta Sans, Special Elite, Courier Prime
